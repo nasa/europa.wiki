@@ -1,0 +1,7 @@
+# Release Summary for EUROPA-2.4
+
+### Architecture enhancements/re-factoring/cleanup
+
+- Support 64-bit numeric data types
+- Provide robust numeric overflow management
+- Rename AbstractDomain to Domain
