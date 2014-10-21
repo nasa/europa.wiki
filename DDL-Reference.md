@@ -4,19 +4,19 @@
 
 # Introduction
 
-NDDL (pronounced 'noodle') is a domain description language used to model hybrid systems and the context in which they operate. NDDL is based on a number of concepts described  [[Planning Approach|here]]. The reader is strongly advised to review that material prior to working through this chapter.
+NDDL (pronounced 'noodle') is a domain description language used to model hybrid systems and the context in which they operate. NDDL is based on a number of concepts described  [here](Planning-Approach.md). The reader is strongly advised to review that material prior to working through this chapter.
 
-NDDL is introduced here in a bottom up fashion, starting with variables and constraints, moving onto classes of increasing sophistication, and then exploring the expressive language for writing rules. The NDDL transaction language for allocating elements of a partial plan in a plan database is used throughout in support of examples, and detailed more comprehensively at the end of the chapter.  Note that many of the code snippets used as examples here originate in the [[Example Rover|Mars Rover example/tutorial]].
+NDDL is introduced here in a bottom up fashion, starting with variables and constraints, moving onto classes of increasing sophistication, and then exploring the expressive language for writing rules. The NDDL transaction language for allocating elements of a partial plan in a plan database is used throughout in support of examples, and detailed more comprehensively at the end of the chapter.  Note that many of the code snippets used as examples here originate in the [Mars Rover example/tutorial](Example-Rover.md).
 
 # Variables and Constraints
 
 Variables and constraints are the basic building blocks of EUROPA. They can be introduced in a number of ways, and in a range of scopes. The following basic forms for variable declaration are supported:
 
-- *type label*: Declares a variable of type *type* with the name *label* and allocates a default domain as the base domain based on the type. The available primitive types are: *int*, *float*, *bool* and *string*. In addition, a type can be a user-defined enumeration or class. The default base domain for *int* is *`[+inf](-inf)`*, and for *float* it is *`[+inff](-inff)`* i.e. from negative to positive infinity. Variables of type *bool* have a base domain of *{false, true}*. Variables of type *string* are a special case requiring a singleton value on declaration (see our [[String Warning|warning]]).
+- *type label*: Declares a variable of type *type* with the name *label* and allocates a default domain as the base domain based on the type. The available primitive types are: *int*, *float*, *bool* and *string*. In addition, a type can be a user-defined enumeration or class. The default base domain for *int* is *`[-inf +inf]`*, and for *float* it is *`[-inff +inff]`* i.e. from negative to positive infinity. Variables of type *bool* have a base domain of *{false, true}*. Variables of type *string* are a special case requiring a singleton value on declaration (see our [warning](String Warning)).
 - *type label = value*: Declares a variable of type *type* with the name *label* and sets the base domain to the singleton value given by *value*.
 - *type label = domain*: Declares a variable of type *type* with the name *label* and sets the base domain to *domain*. For *int* and *float* the domain is described as an interval.
 
-In each of the above cases, the term *domain* reflects the base set of values in the domain of the variable. The variable cannot contain any values not present in this initial domain unless the type of the variable is [open](NDDLReference#Summary)^1^ This domain is called the *base domain*.
+In each of the above cases, the term *domain* reflects the base set of values in the domain of the variable. The variable cannot contain any values not present in this initial domain unless the type of the variable is [open](NDDLReference#Summary)<sup>1</sup> This domain is called the *base domain*.
 
 ## Basic Declaration
 
@@ -39,7 +39,7 @@ Figure 1 provides examples of different forms of variable declaration and restri
     INT_TEN v5;
 **Figure 1**: Examples of different forms of variable declaration and restriction
 
-Figure 2 provides a NDDL specification of a simple *Constraint Satisfaction Problem* or CSP. A CSP is given by a set of variables and a set of constraints. The problem is solved when all variables are assigned a value and all constraints are satisfied. In this case, the variables are the integer variables a, b, c, and d. Each is initialized with an initial domain of values. The solution to the problem is: a {5}, b{5}, c{15}, d {20}.
+Figure 2 provides a NDDL specification of a simple *Constraint Satisfaction Problem* or CSP. A CSP is given by a set of variables and a set of constraints. The problem is solved when all variables are assigned a value and all constraints are satisfied. In this case, the variables are the integer variables a, b, c, and d. Each is initialized with an initial domain of values. The solution to the problem is: `a {5}, b {5}, c {15}, d {20}`.
 
     // Declare variables of type int.
     int a; // Declare a variable of type int. It's base domain = [-inf +inf]
@@ -58,27 +58,31 @@ Figure 2 provides a NDDL specification of a simple *Constraint Satisfaction Prob
 
 ## Arithmetic Constraints
 
-NDDL supports explict use of the common relations (*==*, *<*, *<=*, *>*, *>=*, *!=*) and operators (*+*, *-*, *`*`*, */*).
+NDDL supports explict use of the common relations (==, <, <=, >, >=, !=) and operators (+, -, *, /).
 For example, the following code fragment includes legal expressions:
+
     a + b < 2 * c;
     a == c * d;
     a != e 
 
 It is legal to include logical relations. For example, the following NDDL fragment restates the above constraints in a sinlge line:
+
     a + b < 2 * c && a == c * d && a != e 
 
 Disjunctions are also permitted:
-    a < 10 || a > 100;
+```    a < 10 || a > 100;```
 
 ## User-defined Relations and Functions
 
-NDDL and EUROPA are highly extendible. NDDL permits user-defined relations and functions to be directly integrated, one they have been registered with the [[Constraint Registration|EUROPA constraint engine]]. *Constraints* refer to relationships that apply among variables without any particular return type. For example:
+NDDL and EUROPA are highly extendible. NDDL permits user-defined relations and functions to be directly integrated, one they have been registered with the [EUROPA constraint engine](Constraint-Registration.md). *Constraints* refer to relationships that apply among variables without any particular return type. For example:
+
     int a, b, c;
     some_constraint_name(a, b, c);
     some_constraint_name(a, [10, 14], c);
     another_constraint_name(a, 2 * b, [2 4]);
 
 *Functions* are special classes of relations that have a specific output variable, allowing them to be naturally embedded in other expressions. The example below assumes the existence of a *max* and *sqrt* functions.
+
     int a, b, c, d;
     c == max(a, b, c);
     d == sqrt(a) + sqrt(c * 4);
@@ -128,6 +132,7 @@ The most common situation is that all objects are allocated and then all the cla
 ## Composition and Construction
 
 Classes typically have more structure than *Foo* and *Bar* from the previous section. Consider an application involving path navigation. Navigation must deal with path selection from place to place. Different path and location networks may arise in different problem instances, but the basic structure of a path network can be re-used across problem instances. Figure 3 illustrates such a path network structure.
+
     #include "Plasma.nddl"
     
     // Declare Location as a class to allow allocation of instances
@@ -178,7 +183,7 @@ Locations are modeled with a class *Location* which includes a string name as a 
         Bar arg6 = new Bar(); // A new instance always
     }
 
-Recall that *string* variables must always have explicit base domains (see our [[String Warning|warning]]). In the case of *Location.name* in Figure 3, since no specific base domain was provided on declaration, NDDL requires a constructor to pass in a specific *name* on allocation. A constructor is invoked using the new operator first introduced in the previous section. For example:
+Recall that *string* variables must always have explicit base domains (see our [warning](String-Warning.md)). In the case of *Location.name* in Figure 3, since no specific base domain was provided on declaration, NDDL requires a constructor to pass in a specific *name* on allocation. A constructor is invoked using the new operator first introduced in the previous section. For example:
 
     Location l1 = new Location(“Hill”);
 
@@ -194,7 +199,7 @@ The above NDDL fragment allocates 2 locations and a single path between them wit
 
 ## Token Types (Action and Predicate) Declaration
 
-Thus far, the discussion of classes has been limited to problem domain elements without any temporal context. As was described in the [[Planning Approach|EUROPA Overview]], a Token is an entity that contains a set of attributes (variables) and has a temporal extent. Tokens can be used to represent temporally qualified actions that an object can perform and temporally qualified states that an object can be in. Consequently, in a NDDL model, Token Types provide the means to describe the types of actions and states needed to describe a domain. 
+Thus far, the discussion of classes has been limited to problem domain elements without any temporal context. As was described in the [EUROPA Overview](Planning-Approach.md), a Token is an entity that contains a set of attributes (variables) and has a temporal extent. Tokens can be used to represent temporally qualified actions that an object can perform and temporally qualified states that an object can be in. Consequently, in a NDDL model, Token Types provide the means to describe the types of actions and states needed to describe a domain. 
 In this next example, consider a *Navigator* with the simple behavior of being *At* a *Location* or *Going* from one *Location* to another. The NDDL model given in Figure 4 extends the path network model to include the classes and token types required for navigation.
 
     // Include prior model file, re-using the definition of Location
@@ -228,13 +233,14 @@ In this next example, consider a *Navigator* with the simple behavior of being *
     }
 **Figure 4**: Navigation support
 
-Note that declaration of arguments to a Token Type follow patterns of variable declaration and allocation already described, including implicit and explicit base domain specifications. However, the *new* operator is not permitted. Note also that there may be cases where relationships exist among Token Type arguments. These are examples of internal token relationships discussed in 3.2. They are defined in the Token Type declaration itself as constraints in the same way that constraints were introduced in prior sections. This example prohibits going to a location one is presently at by posting a constraint in the body of the predicate declaration which imposes the relation that its arguments are not equal (!=). Finally, notice that the *Navigator* class extends a *Timeline*. Thus it inherits semantics of mutual exclusion described in the [[Planning Approach|EUROPA Overview]].
+Note that declaration of arguments to a Token Type follow patterns of variable declaration and allocation already described, including implicit and explicit base domain specifications. However, the *new* operator is not permitted. Note also that there may be cases where relationships exist among Token Type arguments. These are examples of internal token relationships discussed in 3.2. They are defined in the Token Type declaration itself as constraints in the same way that constraints were introduced in prior sections. This example prohibits going to a location one is presently at by posting a constraint in the body of the predicate declaration which imposes the relation that its arguments are not equal (!=). Finally, notice that the *Navigator* class extends a *Timeline*. Thus it inherits semantics of mutual exclusion described in the [EUROPA Overview](Planning-Approach.md).
 
 The NDDL listing in Figure 5 uses NDDL to construct a partial plan with:
- 1. A set of Locations
- 1. A single instance of a Rover which has its own Navigator
- 1. 2 tokens, i.e. instances of predicates, for being at a *Rock* and later being at a *Lander*.
 
+1. A set of Locations
+1. A single instance of a Rover which has its own Navigator
+1. 2 tokens, i.e. instances of predicates, for being at a *Rock* and later being at a *Lander*.
+```
     // Include the model
     #include "classes.1.nddl"
     
@@ -264,9 +270,11 @@ The NDDL listing in Figure 5 uses NDDL to construct a partial plan with:
     // Impose a temporal distance of between 20 and 100 time units between the end of the first token
     // and the start of the second.
     t0.end +  [20 100] == t1.start;
+```
 **Figure 5**:  A partial plan for navigating from Rock to Lander
 
 A number of items are worth noting:
+
  1. Commands are executed in the order they are defined.
  1. *goal* and *fact* keywords are used to introduce tokens. The base domain of their built-in *state variable* will be {ACTIVE, MERGED}. (Current implementation of *facts* needs to be improved, see issue #134).  Alternatively the *rejectable* keyword results in {ACTIVE, MERGED, REJECTED} and can be used to specify a goal that is preferred but not required.
  1. An instance of *Navigator* is allocated inside the *Rover* instance prior to creating any token. If a token of the *Navigator* class were created prior to allocation of an object, then the base domain of the built-in object variable would be empty. This would yield an inconsistent state and is not permitted for tokens.
@@ -276,7 +284,7 @@ A number of items are worth noting:
 
 ## Inheritance
 
-Inheritance is a second method of re-use in [NDDL](NDDLReference#Summary)^2^ designed to make models more compact, and modeling less laborious and error-prone. The goal is that NDDL libraries may be developed that can be applied on many applications in a common domain (e.g. robotic control). The *Navigator* example incorporated class inheritance using the *extends* keyword (We saw an example already in Figure 4).  There are no scope qualifiers at this time so all member variables and predicates of a class are publicly available outside the class and by subclasses. The general pattern is:
+Inheritance is a second method of re-use in [NDDL](NDDLReference#Summary)<sup>2</sup> designed to make models more compact, and modeling less laborious and error-prone. The goal is that NDDL libraries may be developed that can be applied on many applications in a common domain (e.g. robotic control). The *Navigator* example incorporated class inheritance using the *extends* keyword (We saw an example already in Figure 4).  There are no scope qualifiers at this time so all member variables and predicates of a class are publicly available outside the class and by subclasses. The general pattern is:
 
     class DerivedClass extends SuperClass { … }
 
@@ -352,11 +360,11 @@ The above will result in 3 objects named *b1*, *b2*, and *b3*. It will also resu
 
 
 
-Internally, EUROPA uses maximum flow and incremental maximum flow (the default) algorithms to compute resource envelopes.  These are documented in [here](http://ic.arc.nasa.gov/publications/pdf/2001-0308.pdf) ([[Doc References|Muscettola, 2001]]) and [here](http://www-rcf.usc.edu/~skoenig/icaps/icaps04/icapspapers/ICAPS04MuscettolaN.pdf) ([[Doc References|Muscettola, 2004]]).
+Internally, EUROPA uses maximum flow and incremental maximum flow (the default) algorithms to compute resource envelopes.  These are documented in [here](http://ic.arc.nasa.gov/publications/pdf/2001-0308.pdf) ([Muscettola, 2001](Doc-References.md)) and [here](http://www-rcf.usc.edu/~skoenig/icaps/icaps04/icapspapers/ICAPS04MuscettolaN.pdf) ([Muscettola, 2004](Doc-References.md)).
 
 # Rules
 
-This section describes the facilities in NDDL for describing internal and external relationships between tokens and between token variables. These relationships were described at a high-level in [[Planning Approach|Planning Approach]].
+This section describes the facilities in NDDL for describing internal and external relationships between tokens and between token variables. These relationships were described at a high-level in [Planning Approach](Planning-Approach.md).
 
 ## Basic Rule Definition
 
@@ -392,14 +400,14 @@ The absence of rules governing interactions between  *Rover.Go*, *Navigator.At* 
     
 **Figure 7**: Bridging the gap with domain rules.
 
-Rules are written for a specific Token Type (predicate and actions accept the same kinds of rules, although the *condition* and *effect* annotations only make sense inside actions), and are then applied to all tokens of that predicate that are [ACTIVE](NDDLReference#Summary)^3^. There is no limit to the number of rules that can be defined on a Token Type. Different rules might be written to reduce individual rule complexity and/or to make rules more modular. Rules can be all in a single file or distributed in many files. However, each rule must be defined in a single file. Rule declaration can be interleaved with class declaration as long as classes and predicates referenced in a rule are already declared. The syntax for introducing a rule follows:
+Rules are written for a specific Token Type (predicate and actions accept the same kinds of rules, although the *condition* and *effect* annotations only make sense inside actions), and are then applied to all tokens of that predicate that are [ACTIVE](NDDLReference#Summary)<sup>3</sup>. There is no limit to the number of rules that can be defined on a Token Type. Different rules might be written to reduce individual rule complexity and/or to make rules more modular. Rules can be all in a single file or distributed in many files. However, each rule must be defined in a single file. Rule declaration can be interleaved with class declaration as long as classes and predicates referenced in a rule are already declared. The syntax for introducing a rule follows:
 
     ClassName::PredicateName {<rule-body>}
 
 
 ## Slave Allocation and Temporal Relations
 
-A slave token is most commonly introduced using a *temporal relation*. The set of all temporal relations is based on the Allen Relations of ([[Doc References|Allen, 1983]]). For example, the statement:
+A slave token is most commonly introduced using a *temporal relation*. The set of all temporal relations is based on the Allen Relations of ([Allen, 1983](Doc References)). For example, the statement:
 
     meets(Going successor);
 
@@ -420,31 +428,29 @@ In the above, *this* is used to refer to the master token context and can be use
 
 The supported binary temporal relations are :
 
-<table>
-  <tr><td>**Relationship**</td><td>**Implied Constraints**</td></tr>
-  <tr><td>before</td><td>origin.end <= target.start</td></tr>
-  <tr><td>after</td><td>target.end <= origin.start</td></tr>
-  <tr><td>meets</td><td>origin.end == target.start</td></tr>
-  <tr><td>met_by</td><td>origin.start == target.end</td></tr>
-  <tr><td>equal or equals</td><td>origin.start == target.start && origin.end == target.end && origin.duration == target.duration</td></tr>
-  <tr><td>contains</td><td>origin.start <= target.start && target.end <= origin.end && origin.duration >= target.duration</td></tr>
-  <tr><td>contained_by</td><td>target.start <= origin.start && origin.end <= target.end && origin.duration <= target.duration</td></tr>
-  <tr><td>paralleled_by</td><td>target.start <= origin.start && target.end <= origin.end</td></tr>
-  <tr><td>parallels</td><td>origin.start <= target.start && origin.end <= target.end</td></tr>
-  <tr><td>starts</td><td>origin.start == target.start</td></tr>
-  <tr><td>ends</td><td>origin.end == target.end</td></tr>
-  <tr><td>ends_after</td><td>target.start <= origin.end</td></tr>
-  <tr><td>ends_before</td><td>origin.end <= target.start</td></tr>
-  <tr><td>ends_after_start</td><td>target.start <= origin.end</td></tr>
-  <tr><td>starts_before_end</td><td>origin.start <= target.end</td></tr>
-  <tr><td>starts_during</td><td>origin.start >= target.start && origin.start < target.end</td></tr>
-  <tr><td>contains_start</td><td>origin.start <= target.start && origin.end > target.start</td></tr>
-  <tr><td>ends_during</td><td>origin.end > target.start && origin.end <= target.end</td></tr>
-  <tr><td>contains_end</td><td>origin.start < target.end && origin.end >= target.end</td></tr>
-  <tr><td>starts_after</td><td>origin.start >= target.start</td></tr>
-  <tr><td>starts_before</td><td>origin.start <= target.start</td></tr>
-  <tr><td>any</td><td>None</td></tr>
-</table>
+  |**Relationship**|**Implied Constraints**|
+  |before|origin.end <= target.start|
+  |after|target.end <= origin.start|
+  |meets|origin.end == target.start|
+  |met_by|origin.start == target.end|
+  |equal or equals|origin.start == target.start && origin.end == target.end && origin.duration == target.duration|
+  |contains|origin.start <= target.start && target.end <= origin.end && origin.duration >= target.duration|
+  |contained_by|target.start <= origin.start && origin.end <= target.end && origin.duration <= target.duration|
+  |paralleled_by|target.start <= origin.start && target.end <= origin.end|
+  |parallels|origin.start <= target.start && origin.end <= target.end|
+  |starts|origin.start == target.start|
+  |ends|origin.end == target.end|
+  |ends_after|target.start <= origin.end|
+  |ends_before|origin.end <= target.start|
+  |ends_after_start|target.start <= origin.end|
+  |starts_before_end|origin.start <= target.end|
+  |starts_during|origin.start >= target.start && origin.start < target.end|
+  |contains_start|origin.start <= target.start && origin.end > target.start|
+  |ends_during|origin.end > target.start && origin.end <= target.end|
+  |contains_end|origin.start < target.end && origin.end >= target.end|
+  |starts_after|origin.start >= target.start|
+  |starts_before|origin.start <= target.start|
+  |any|None|
 
 Inside actions, a slave can be optionally annotated as being a_condition_ or *effect*, EUROPA doesn't enforce any semantics for those, but keeps the information around which can be exploited by a solver. EUROPA's built-in solver in fact takes advantage of those annotations when present to speed up search, in general most planning solvers will find that information useful, so it is a good practice to specify them when appropriate (for many scheduling or CSP problems the concepts of condition/effect may not apply and so the annotations will not be necessary).
 
@@ -456,7 +462,7 @@ The material presented above for handling variables and constraints at the globa
  1. All slave variables. All built-in and user-defined parameters on any slave token introduced in the rule and labeled. The label is required to reference a slave’s variables.
  1. Local variables. It is possible to declare local rule variables in the same way that one declares global variables. However, it is not permitted to use the *new* operator within a rule. Local variable names must not conflict with global variable names or variable names already defined on the token.
 
-It is worth mentioning that the composition relationships permitted in class declarations can be traversed using the ‘.’ [operator](NDDLReference#Summary)^5^. For example, below we define a composition structure::
+It is worth mentioning that the composition relationships permitted in class declarations can be traversed using the ‘.’ [operator](NDDLReference#Summary)<sup>5</sup>. For example, below we define a composition structure::
     class A{int i = [1, 10];}
     class B{A a; B(){a = new A();}}
     class C{B b; C(){b = new AB();}}
@@ -503,7 +509,8 @@ In NDDL this is expressed as:
 
 Figure 8 illustrates the semantics in terms of variables and constraints for this seemingly simple construct. It shows a simple path network with 5 locations and 5 path links.
 
-http://europa-pso.googlecode.com/svn/wiki/images/guide.nddl8.gif   
+![guide.nddl8]
+(images/guide.nddl8.gif)
 
 **Figure 8:** An illustration of the underlying semantics for existential quantification. 
 
@@ -528,7 +535,7 @@ The general form is:
 
 The set must be closed and its contents cannot be further restricted through plan refinement. This is a subtle but important prohibition. Since a rule statement within a single iteration might include allocation of a constraint or token, a restriction on the set over which the iteration applied would then imply that a constraint or token be removed. This is non-monotonic. Instead, a lock constraint is imposed when imposes a lock on the set over which the iteration occurs once it is fired.
 
-**Note**: If you are using europa's built-in solver, you will want the solver to ignore the variable used to denote the set, you can do that by adding a filter in the built-in solver's [[Planner Cfg|configuration file]]. For example:
+**Note**: If you are using europa's built-in solver, you will want the solver to ignore the variable used to denote the set, you can do that by adding a filter in the built-in solver's [configuration file](Planner-Cfg.md). For example:
     <UnboundVariableManager>
         ...
         <FlawFilter var-match="hatches"/>
@@ -537,7 +544,7 @@ The set must be closed and its contents cannot be further restricted through pla
 
 # The NDDL Transaction Language
 
-NDDL includes procedural extensions, referred to as the *NDDL Transaction Language*, to operate on the plan database and thus initialize and/or modify a partial plan. A design goal of the NDDL transaction language is to provide syntax and semantics closely related to the use of NDDL elsewhere for class, predicate and rule declaration. However, the NDDL transaction language pertains exclusively to run-time data. It is referred to as a transaction language since a set of statements in this language form a procedurally executed sequence of atomic operations on the plan database, which stores an instance of a partial plan. Each statement of the language is thus directly translated into one or more operations available through the *!DbClient* interface.
+NDDL includes procedural extensions, referred to as the *NDDL Transaction Language*, to operate on the plan database and thus initialize and/or modify a partial plan. A design goal of the NDDL transaction language is to provide syntax and semantics closely related to the use of NDDL elsewhere for class, predicate and rule declaration. However, the NDDL transaction language pertains exclusively to run-time data. It is referred to as a transaction language since a set of statements in this language form a procedurally executed sequence of atomic operations on the plan database, which stores an instance of a partial plan. Each statement of the language is thus directly translated into one or more operations available through the *DbClient* interface.
  
 The NDDL transaction language has many applications. The most common one is the construction of an initial partial plan as an input to a solver. A second important application is to log transactions on the database for later replay. This is useful for copying a database, and for reproducing a state found through planning in a direct manner without having to search. It is also a potentially very useful integration mechanism for pushing updates to the database from external systems. Many of the available operations have been touched on in prior examples. This section presents the full language. The operations covered are:
 
@@ -557,29 +564,29 @@ The NDDL transaction language has many applications. The most common one is the 
 - *Relations* : State temporal relations between tokens
 
 We have already covered variable and constraint creation using the NDDL transaction language.  We showed:
-- Declaration of a variable with a default base domain - e.g.  {{{ int i; Colors colors; }}}
-- Declaration of a variable with an explicit and restricted base domain - e.g. {{{ int i = 6; int j = [40](10,); Colors colors = Blue; }}}
-- Declaration of an object variable and allocation of an object - e.g. {{{ Foo f = new Foo(); }}}
-- Declaration of one variable by assignment of the contents of another - e.g. {{{ Foo b = f; }}}
-- Allocation of a constraint - e.g. {{{ eq(i, j); neq(j, k); }}}
+- Declaration of a variable with a default base domain - e.g.  ` int i; Colors colors; `
+- Declaration of a variable with an explicit and restricted base domain - e.g. ` int i = 6; int j = [10 40]; Colors colors = Blue; `
+- Declaration of an object variable and allocation of an object - e.g. ` Foo f = new Foo(); `
+- Declaration of one variable by assignment of the contents of another - e.g. ` Foo b = f; `
+- Allocation of a constraint - e.g. ` eq(i, j); neq(j, k); `
 
-We also introduced predicates, composition and inheritance and showed that constructors with arguments can be invoked explicitly, passing in values, domains or variable references - e.g.  {{{ Bar b = new Bar(f); }}}  We also showed that tokens can be created using the *goal*, *fact* or *rejectable* keywords. This section revisits some of these operations and discusses some new material.
+We also introduced predicates, composition and inheritance and showed that constructors with arguments can be invoked explicitly, passing in values, domains or variable references - e.g.  ` Bar b = new Bar(f); `  We also showed that tokens can be created using the *goal*, *fact* or *rejectable* keywords. This section revisits some of these operations and discusses some new material.
 
 ## Type Closure
 
 Most commonly, all objects are instantiated in the Plan Database before any tokens or constraints are added. Once all the objects are created, it is typical to indicate to the database that no more objects can be added. The most straightforward way to accomplish this is with the statement:
-{{{close(); // Close the plan database. No new objects can be added}}} 
-Under certain circumstances, it may be preferable to allow objects of a particular type to be created throughout the lifetime of the plan database. The general form of such a statement is {{{class.close();}}} to prohibit further instantiation of objects of type class. Here are some examples:
+`close(); // Close the plan database. No new objects can be added` 
+Under certain circumstances, it may be preferable to allow objects of a particular type to be created throughout the lifetime of the plan database. The general form of such a statement is `class.close();` to prohibit further instantiation of objects of type class. Here are some examples:
     Rover.close(); // Close the database to new Rover instances (and any subclasses).
     Timeline.close(); // Close the database to new Timeline instances (and any subclasses).
-Any attempt to allocate an instance of a class that has been closed will result in an error. By default, all types remain *open* until they are explicitly closed. Unless you have specialized requirements for *Dynamic Objects*, you should always insert a {{{close();}}} statement before creating any tokens. There is no operation to open a class once it has been closed.
+Any attempt to allocate an instance of a class that has been closed will result in an error. By default, all types remain *open* until they are explicitly closed. Unless you have specialized requirements for *Dynamic Objects*, you should always insert a `close();` statement before creating any tokens. There is no operation to open a class once it has been closed.
 
 ## Creating Tokens
 
 There are 3 ways to introduce a token into the plan database using NDDL transactions:
 
 1. With the *goal* keyword. It has the form _goal(objectScope.predicate `[where _objectScope_ designates the set of objects to which this token can be assigned and predicate designates the particular predicate to be created. A label is optionally used if later NDDL statements wish to refer to the instance to be allocated. For example, consider the statement:
-{{{goal(Navigator.At); // Allocates an anonymous active token which can be assigned to any instance of Navigator}}}.  The object variable of the new token will be populated with the set of all instances in the _Navigator_ class present in the database at the time of token creation. Other examples include:
+`goal(Navigator.At); // Allocates an anonymous active token which can be assigned to any instance of Navigator`.  The object variable of the new token will be populated with the set of all instances in the _Navigator_ class present in the database at the time of token creation. Other examples include:
     goal(nav1.At); // Allocates an anonymous active token with a singleton object variable == nav1
     goal(nav1.At t0); // Allocates a labeled active token t1 with a singleton object variable == nav1
 Upon execution of this command, the state variable is INACTIVE and has domain={ACTIVE, MERGED}. This means that the token cannot be REJECTED.

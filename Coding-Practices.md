@@ -11,13 +11,13 @@
 
 ### Pre-processing
 
-- Include system headers by using the angle bracket style. ({{{#include <stdio>}}})
-- Include user files by using the double quote style. ({{{#include "File.h"}}})
+- Include system headers by using the angle bracket style. (`#include <stdio>`)
+- Include user files by using the double quote style. (`#include "File.h"`)
 - Do not define your own pre-processor macros to control level of or presence of debugging output or error checks.
 
 ### Namespaces
 
-- Use the std:: prefix, or 'using namespace std;' when using STL.
+- Use the `std::` prefix, or 'using namespace std;' when using STL.
 - Put Europa code in the Europa namespace.
 
 ### Constants
@@ -35,13 +35,13 @@
 ### Use
 
 - Use const iterators unless you have to use a non-const iterator.
-- When using const iterators, use ++iterator rather than iterator++.
+- When using const iterators, use `++iterator` rather than `iterator++`.
 
 ### References
 
 - Direct pointer references are discouraged; use class Id instead.
 - When creating a reference, create an m member that holds the id that gets constructed in the constructor initializer, in the destructor the m should be removed.
-- When deleting references to ids call delete on the cast operator (e.g. {{{delete (ConstrainedVariable *) ref}}}).
+- When deleting references to ids call delete on the cast operator (e.g. `delete (ConstrainedVariable *) ref`).
 
 ### Numbers
 
@@ -74,7 +74,7 @@
 - Avoid using non-const functions in checkError tests.
 - Do not use assert.
 - Do not use Id::isValid outside of checkError.
-- Do not write "if (Test) checkError(...Check...);". Write "checkError(!Test $||$ ...Check...)".
+- Do not write `if (Test) checkError(...Check...);`. Write `checkError(Test && ...Check...)`.
 
 ### Output
 

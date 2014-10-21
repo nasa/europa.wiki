@@ -12,4 +12,4 @@ TODO: Likely steps and why they may be necessary
 
 ## Example
 
-A Tabu Search solver was written [here](http://code.google.com/p/europa-pso/source/browse/PLASMA/trunk/examples/NQueens/java/NQueens/TSNQueensSolver.java) to solve the [NQueens](ExampleNQueens) problem.
+A Tabu Search solver was written [here](europa/examples/NQueens/java/NQueens/TSNQueensSolver.java) to solve the [NQueens](ExampleN-Queens.md) problem.

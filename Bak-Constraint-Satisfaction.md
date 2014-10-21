@@ -6,22 +6,22 @@ EUROPA is based on translating a planning problem into a graph of constraints an
 
 A Constraint Satisfaction problem consists of a set of *Variables*.  For example:
 
-- speed = `[10`](`1)` i.e. the variable speed has a value in the range from 1 to 10.
-- distance = `[100`](`40)` i.e. the variable distance has a value in the range from 1 40 to 100.
-- time = `[inf`](`0)` i.e. the variable time has a value in the range from 0 to infinity.
-- location1 = `[25`](`20)` i.e. the variable location1 has a value in the range 20 to 25.
-- location2 = `[200`](`80)` i.e. the variable location2 has a value in the range 80 200.
+- `speed = [1 10]` i.e. the variable speed has a value in the range from 1 to 10.
+- `distance = [40 100]` i.e. the variable distance has a value in the range from 1 40 to 100.
+- `time = [0 inf]` i.e. the variable time has a value in the range from 0 to infinity.
+- `location1 = [20 25]` i.e. the variable location1 has a value in the range 20 to 25.
+- `location2 = [80 200]` i.e. the variable location2 has a value in the range 80 200.
 
 and a set of *Constraints*:
 
-- *C0*: speed == distance`/` time
-- *C1*: location1 + distance == location2
+- *C0*: `speed == distance / time`
+- *C1*: `location1 + distance == location2`
 
 A *Solution* to a *constraint satisfaction problem (CSP)* is a value for each variable such that all constraints are satisfied. For example, the following is a solution to the above *CSP*:
 
-- speed=10; distance=70; time=700; location1=25; location2=95.
+- `speed=10; distance=70; time=700; location1=25; location2=95`
 
-In this problem, note that no solution is possible which contains the value 0 for *time*. Such a value would make constraint *C0* inconsistent. Constraints can be *propagated* to remove values from the domain of variable that cannot participate in a solution to the *CSP*. The principal solution techniques available for solving a *CSP* are:
+In this problem, note that no solution is possible which contains the value 0 for `time`. Such a value would make constraint *C0* inconsistent. Constraints can be *propagated* to remove values from the domain of variable that cannot participate in a solution to the *CSP*. The principal solution techniques available for solving a *CSP* are:
 
 - *Heuristic Search* to select a value for each variable from the remaining values in its domain.
 - *Propagation* to prune infeasible values to reduce backtracking, and to detect a dead-end where no further refinement of the variables is a solution.

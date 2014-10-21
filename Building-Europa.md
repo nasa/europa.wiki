@@ -12,7 +12,7 @@ To begin with, you will need the following software installed on your system:
 - [Java 1.5](http://java.sun.com/javase/downloads/) - A platform independent programming language and runtime.
 - [Doxygen](http://www.stack.nl/~dimitri/doxygen/download.html#latestsrc) - An automated documentation generator. *(required only if you want to generate API documentation)*
 
-The following software is required and tested versions are provided in the !ThirdParty section of the EUROPA repository (see 'Building !ThirdParty Libraries' below for details).
+The following software is required and tested versions are provided in the ThirdParty section of the EUROPA repository (see 'Building ThirdParty Libraries' below for details).
 
 - [ANTLR-C](http://www.antlr.org/api/C/main.html) - The C runtime for ANTLR, the parser generator.
 - [CppUnit](http://apps.sourceforge.net/mediawiki/cppunit/index.php?title=Main_Page) - A C++ unit testing framework (you may need to rerun ldconfig to get this library installed properly). This is not required to generate a EUROPA distribution, it is only required if you need to run regression tests in the development environment.
@@ -28,13 +28,13 @@ The following software is also required, but is likely already installed on your
 - mac users : if you download it from the swig site, make sure you get swig, not macswig, which is a very old version available from that site
 - version 1.3.29+ will work for everything except one small bug (see #169)
 
-# Building !ThirdParty Libraries
+# Building ThirdParty Libraries
 
-This section describes how you can install the supported versions of Log4cxx and CPPUnit.  Using the !ThirdParty repository from Europa is optional if you already have these packages installed.  
+This section describes how you can install the supported versions of Log4cxx and CPPUnit.  Using the ThirdParty repository from Europa is optional if you already have these packages installed.  
 
-## Check out the !ThirdParty code
+## Check out the ThirdParty code
 
-EUROPA's !ThirdParty source code is kept on a  [subversion](http://subversion.tigris.org/) code repository.
+EUROPA's ThirdParty source code is kept on a  [subversion](http://subversion.tigris.org/) code repository.
     svn co http://europa-pso.googlecode.com/svn/ThirdParty/trunk plasma.ThirdParty
 
 In the instructions below, if you want to install any of the 3rd party packages in a custom location, specify the **--prefix=location** option to configure.
@@ -94,17 +94,16 @@ To get an officially released version of EUROPA, run:
     svn co http://europa-pso.googlecode.com/svn/PLASMA/tags/<release_tag> PLASMA
 Tags for official EUROPA releases :
 
-<table>
-  <tr><td>**Tag**</td><td>**Date**</td></tr>
-  <tr><td>[Europa-2.6](http://europa-pso.googlecode.com/svn/PLASMA/tags/EUROPA-2.6)</td><td>2011/12/28</td></tr>
-  <tr><td>[Europa-2.5](http://europa-pso.googlecode.com/svn/PLASMA/tags/EUROPA-2.5)</td><td>2010/12/17</td></tr>
-  <tr><td>[Europa-2.4](http://europa-pso.googlecode.com/svn/PLASMA/tags/EUROPA-2.4)</td><td>2010/02/05</td></tr>
-  <tr><td>[Europa-2.3](http://babelfish.arc.nasa.gov/trac/europa/milestone/EUROPA%202.2)</td><td>2009/10/06</td></tr>
-  <tr><td>[Europa-2.2](http://babelfish.arc.nasa.gov/trac/europa/milestone/EUROPA%202.2)</td><td>2009/06/10</td></tr>
-  <tr><td>[Europa-2.1.2](http://babelfish.arc.nasa.gov/trac/europa/milestone/EUROPA%202.1.2)</td><td>2008/08/12</td></tr>
-  <tr><td>[Europa-2.1.1](http://babelfish.arc.nasa.gov/trac/europa/milestone/EUROPA%202.1.1)</td><td>2008/01/11</td></tr>
-  <tr><td>[Europa-2.1.0](http://babelfish.arc.nasa.gov/trac/europa/milestone/EUROPA%202.1.0)</td><td>2007/11/05</td></tr>
-</table>
+|**Tag**|**Date**|
+|-------|--------|
+|[Europa-2.6](http://europa-pso.googlecode.com/svn/PLASMA/tags/EUROPA-2.6)|2011/12/28|
+|[Europa-2.5](http://europa-pso.googlecode.com/svn/PLASMA/tags/EUROPA-2.5)|2010/12/17|
+|[Europa-2.4](http://europa-pso.googlecode.com/svn/PLASMA/tags/EUROPA-2.4)|2010/02/05|
+|[Europa-2.3](http://babelfish.arc.nasa.gov/trac/europa/milestone/EUROPA%202.2)|2009/10/06|
+|[Europa-2.2](http://babelfish.arc.nasa.gov/trac/europa/milestone/EUROPA%202.2)|2009/06/10|
+|[Europa-2.1.2](http://babelfish.arc.nasa.gov/trac/europa/milestone/EUROPA%202.1.2)|2008/08/12|
+|[Europa-2.1.1](http://babelfish.arc.nasa.gov/trac/europa/milestone/EUROPA%202.1.1)|2008/01/11|
+|[Europa-2.1.0](http://babelfish.arc.nasa.gov/trac/europa/milestone/EUROPA%202.1.0)|2007/11/05|
 
 ### The Bleeding Edge
 
