@@ -12,11 +12,11 @@ NDDL is introduced here in a bottom up fashion, starting with variables and cons
 
 Variables and constraints are the basic building blocks of EUROPA. They can be introduced in a number of ways, and in a range of scopes. The following basic forms for variable declaration are supported:
 
-- *type label*: Declares a variable of type *type* with the name *label* and allocates a default domain as the base domain based on the type. The available primitive types are: *int*, *float*, *bool* and *string*. In addition, a type can be a user-defined enumeration or class. The default base domain for *int* is *`[-inf +inf]`*, and for *float* it is *`[-inff +inff]`* i.e. from negative to positive infinity. Variables of type *bool* have a base domain of *{false, true}*. Variables of type *string* are a special case requiring a singleton value on declaration (see our [warning](String Warning)).
+- *type label*: Declares a variable of type *type* with the name *label* and allocates a default domain as the base domain based on the type. The available primitive types are: *int*, *float*, *bool* and *string*. In addition, a type can be a user-defined enumeration or class. The default base domain for *int* is *`[-inf +inf]`*, and for *float* it is *`[-inff +inff]`* i.e. from negative to positive infinity. Variables of type *bool* have a base domain of *{false, true}*. Variables of type *string* are a special case requiring a singleton value on declaration (see our [warning](String-Warning.md)).
 - *type label = value*: Declares a variable of type *type* with the name *label* and sets the base domain to the singleton value given by *value*.
 - *type label = domain*: Declares a variable of type *type* with the name *label* and sets the base domain to *domain*. For *int* and *float* the domain is described as an interval.
 
-In each of the above cases, the term *domain* reflects the base set of values in the domain of the variable. The variable cannot contain any values not present in this initial domain unless the type of the variable is [open](NDDLReference#Summary)<sup>1</sup> This domain is called the *base domain*.
+In each of the above cases, the term *domain* reflects the base set of values in the domain of the variable. The variable cannot contain any values not present in this initial domain unless the type of the variable is [open](NDDL-Reference.md#Summary)<sup>1</sup> This domain is called the *base domain*.
 
 ## Basic Declaration
 
@@ -284,9 +284,9 @@ A number of items are worth noting:
 
 ## Inheritance
 
-Inheritance is a second method of re-use in [NDDL](NDDLReference#Summary)<sup>2</sup> designed to make models more compact, and modeling less laborious and error-prone. The goal is that NDDL libraries may be developed that can be applied on many applications in a common domain (e.g. robotic control). The *Navigator* example incorporated class inheritance using the *extends* keyword (We saw an example already in Figure 4).  There are no scope qualifiers at this time so all member variables and predicates of a class are publicly available outside the class and by subclasses. The general pattern is:
+Inheritance is a second method of re-use in [NDDL](NDDL-Reference.md#Summary)<sup>2</sup> designed to make models more compact, and modeling less laborious and error-prone. The goal is that NDDL libraries may be developed that can be applied on many applications in a common domain (e.g. robotic control). The *Navigator* example incorporated class inheritance using the *extends* keyword (We saw an example already in Figure 4).  There are no scope qualifiers at this time so all member variables and predicates of a class are publicly available outside the class and by subclasses. The general pattern is:
 
-    class DerivedClass extends SuperClass { … }
+    class DerivedClass extends SuperClass { ... }
 
 An additional language construct, the keyword *super*, is provided to invoke base class constructors. It is only usable in the body of a constructor. 
 
@@ -400,7 +400,7 @@ The absence of rules governing interactions between  *Rover.Go*, *Navigator.At* 
     
 **Figure 7**: Bridging the gap with domain rules.
 
-Rules are written for a specific Token Type (predicate and actions accept the same kinds of rules, although the *condition* and *effect* annotations only make sense inside actions), and are then applied to all tokens of that predicate that are [ACTIVE](NDDLReference#Summary)<sup>3</sup>. There is no limit to the number of rules that can be defined on a Token Type. Different rules might be written to reduce individual rule complexity and/or to make rules more modular. Rules can be all in a single file or distributed in many files. However, each rule must be defined in a single file. Rule declaration can be interleaved with class declaration as long as classes and predicates referenced in a rule are already declared. The syntax for introducing a rule follows:
+Rules are written for a specific Token Type (predicate and actions accept the same kinds of rules, although the *condition* and *effect* annotations only make sense inside actions), and are then applied to all tokens of that predicate that are [ACTIVE](NDDL-Reference.md#Summary)<sup>3</sup>. There is no limit to the number of rules that can be defined on a Token Type. Different rules might be written to reduce individual rule complexity and/or to make rules more modular. Rules can be all in a single file or distributed in many files. However, each rule must be defined in a single file. Rule declaration can be interleaved with class declaration as long as classes and predicates referenced in a rule are already declared. The syntax for introducing a rule follows:
 
     ClassName::PredicateName {<rule-body>}
 
@@ -462,11 +462,13 @@ The material presented above for handling variables and constraints at the globa
  1. All slave variables. All built-in and user-defined parameters on any slave token introduced in the rule and labeled. The label is required to reference a slave’s variables.
  1. Local variables. It is possible to declare local rule variables in the same way that one declares global variables. However, it is not permitted to use the *new* operator within a rule. Local variable names must not conflict with global variable names or variable names already defined on the token.
 
-It is worth mentioning that the composition relationships permitted in class declarations can be traversed using the ‘.’ [operator](NDDLReference#Summary)<sup>5</sup>. For example, below we define a composition structure::
+It is worth mentioning that the composition relationships permitted in class declarations can be traversed using the `.` [operator](NDDL-Reference.md#Summary)<sup>5</sup>. For example, below we define a composition structure:
+
     class A{int i = [1, 10];}
     class B{A a; B(){a = new A();}}
     class C{B b; C(){b = new AB();}}
 Given the above structure, any variable declared of type *C* can be navigated to obtain a structurally related variable as follows:
+
     C c; // A local variable of type C. Could also be a variable on a token, a global, etc.
     int j;
     c.b.a.i ==  j; // Traverse the object structure to access a specific variable.
@@ -487,7 +489,8 @@ The above NDDL rule fragment includes a declaration of a local variable and then
 permitted within a guard statement.
 
 Conjunctions are permitted. For example:
-    if(a == 1 && b == 2 && c == 3){..}
+
+    if(a == 1 && b == 2 && c == 3){...}
 
 ## Filtering
 
@@ -564,6 +567,7 @@ The NDDL transaction language has many applications. The most common one is the 
 - *Relations* : State temporal relations between tokens
 
 We have already covered variable and constraint creation using the NDDL transaction language.  We showed:
+
 - Declaration of a variable with a default base domain - e.g.  ` int i; Colors colors; `
 - Declaration of a variable with an explicit and restricted base domain - e.g. ` int i = 6; int j = [10 40]; Colors colors = Blue; `
 - Declaration of an object variable and allocation of an object - e.g. ` Foo f = new Foo(); `
@@ -575,33 +579,44 @@ We also introduced predicates, composition and inheritance and showed that const
 ## Type Closure
 
 Most commonly, all objects are instantiated in the Plan Database before any tokens or constraints are added. Once all the objects are created, it is typical to indicate to the database that no more objects can be added. The most straightforward way to accomplish this is with the statement:
+
 `close(); // Close the plan database. No new objects can be added` 
+
 Under certain circumstances, it may be preferable to allow objects of a particular type to be created throughout the lifetime of the plan database. The general form of such a statement is `class.close();` to prohibit further instantiation of objects of type class. Here are some examples:
+
     Rover.close(); // Close the database to new Rover instances (and any subclasses).
     Timeline.close(); // Close the database to new Timeline instances (and any subclasses).
+
 Any attempt to allocate an instance of a class that has been closed will result in an error. By default, all types remain *open* until they are explicitly closed. Unless you have specialized requirements for *Dynamic Objects*, you should always insert a `close();` statement before creating any tokens. There is no operation to open a class once it has been closed.
 
 ## Creating Tokens
 
 There are 3 ways to introduce a token into the plan database using NDDL transactions:
 
-1. With the *goal* keyword. It has the form _goal(objectScope.predicate `[where _objectScope_ designates the set of objects to which this token can be assigned and predicate designates the particular predicate to be created. A label is optionally used if later NDDL statements wish to refer to the instance to be allocated. For example, consider the statement:
-`goal(Navigator.At); // Allocates an anonymous active token which can be assigned to any instance of Navigator`.  The object variable of the new token will be populated with the set of all instances in the _Navigator_ class present in the database at the time of token creation. Other examples include:
+1. With the *goal* keyword. It has the form _goal(objectScope.predicate [label])_ where _objectScope_ designates the set of objects to which this token can be assigned and predicate designates the particular predicate to be created. A label is optionally used if later NDDL statements wish to refer to the instance to be allocated. For example, consider the statement:
+
+`goal(Navigator.At); // Allocates an anonymous active token which can be assigned to any instance of Navigator`.  
+
+The object variable of the new token will be populated with the set of all instances in the _Navigator_ class present in the database at the time of token creation. Other examples include:
+
     goal(nav1.At); // Allocates an anonymous active token with a singleton object variable == nav1
     goal(nav1.At t0); // Allocates a labeled active token t1 with a singleton object variable == nav1
+
 Upon execution of this command, the state variable is INACTIVE and has domain={ACTIVE, MERGED}. This means that the token cannot be REJECTED.
+
 1. With the _fact_ keyword.  A _fact_ is different from a _goal_ in that it can only be merged with other facts, whereas as _goal_ can be satisfied by merging with a fact.(Current implementation needs to be improved, see issue #134).
 1. With the _rejectable_ keyword. The keyword _rejectable_ is identical in form to the goal keyword. The only difference is that the resulting token is in an _inactive_ state. Upon execution of this command, the state variable of the new token is _{ACTIVE, MERGED, REJECTED}_. This means that we can _activate_, or _reject_ the token.
 
 ## Specifying and Resetting Variables
 
 We have seen many example statements where the domain of values of a variable was restricted:
-- On construction it is restricted to the set of all values in the default base domain for the type e.g. int i;
-- On construction it is restricted to an explicit domain e.g. int i = `[0 100](label]`);_)`;
-- On construction it is restricted to a singleton value e.g. int i = 10;
+
+- On construction it is restricted to the set of all values in the default base domain for the type e.g. `int i;`
+- On construction it is restricted to an explicit domain e.g. `int i = [0 100];`
+- On construction it is restricted to a singleton value e.g. `int i = 10;`
 - A constraint is posted on the variable relating it to another variable, domain or value.
 
-The assignment operator ‘=’ restricts the base domain of a variable and is the preferred method of indicating domain restrictions in the initial state. It is more efficient than posting a constraint and makes a stronger commitment since base domain restrictions are not retractable. However, the NDDL Transaction Language also supports *retractable* commitments on a variable. This is useful to record and replay operations on the database made by a solver, or some other client. There is an operational difference between setting a variable to a value, and constraining it to the same value since rules of inference which may be conditional on this value will not be evaluated until the value is specified. Therefore, a method is provided to *directly specify* the value of a variable as a *retractable* commitment and a companion operation is provided to withdraw the commitment. Here is an example transaction sequence (and tiny model) using *specify* and *reset*:
+The assignment operator `=` restricts the base domain of a variable and is the preferred method of indicating domain restrictions in the initial state. It is more efficient than posting a constraint and makes a stronger commitment since base domain restrictions are not retractable. However, the NDDL Transaction Language also supports *retractable* commitments on a variable. This is useful to record and replay operations on the database made by a solver, or some other client. There is an operational difference between setting a variable to a value, and constraining it to the same value since rules of inference which may be conditional on this value will not be evaluated until the value is specified. Therefore, a method is provided to *directly specify* the value of a variable as a *retractable* commitment and a companion operation is provided to withdraw the commitment. Here is an example transaction sequence (and tiny model) using *specify* and *reset*:
 
     class Foo { // Declare a basic class with a simple predicate
         predicate pred{int arg;}
