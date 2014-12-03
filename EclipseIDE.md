@@ -5,7 +5,7 @@
 *Option 1*:  Add plugin to existing Eclipse IDE.  Recommended.
 
 1. Make sure you have EUROPA installed and running.
-1. [Make sure](http://code.google.com/p/europa-pso/wiki/EuropaInstallation) EUROPA dynamic libraries are in LD_LIBRARY_PATH (PATH for Windows  and DYLD_LIBRARY_PATH for Mac) for Eclipse.
+1. [Make sure](Europa-Installation.md) EUROPA dynamic libraries are in LD_LIBRARY_PATH (PATH for Windows  and DYLD_LIBRARY_PATH for Mac) for Eclipse.
 - NOTE: for Mac to recognize the library path update, Eclipse needs to be started from the the command-line terminal windows (not by double-clicking on the Eclipse icon from Mac's Finder windows)
 1. [Download](http://code.google.com/p/europa-pso/downloads/list) the version of the Eclipse plugin that is compatible with your version of EUROPA.
 1. Put the downloaded **.jar** file into your Eclipse dropins directory.
@@ -14,7 +14,7 @@
 *Option 2*:  Build the plugin site yourself, and add plugin to existing Eclipse IDE.
 
 1. Make sure you have EUROPA installed, and running.
-1. [Make sure](http://code.google.com/p/europa-pso/wiki/EuropaInstallation) EUROPA dynamic libraries are in LD_LIBRARY_PATH (PATH for Windows and DYLD_LIBRARY_PATH for Mac) for Eclipse.
+1. [Make sure](Europa-Installation.md) EUROPA dynamic libraries are in LD_LIBRARY_PATH (PATH for Windows and DYLD_LIBRARY_PATH for Mac) for Eclipse.
 - NOTE: for Mac to recognize the library path update, Eclipse needs to be started from the the command-line terminal windows (not by double-clicking on the Eclipse icon from Mac's Finder windows)
 1. Check out EUROPA plugin code
 1. Build the Eclipse plugin update site (there is an ant target for that in build.xml)
@@ -23,8 +23,9 @@
 - From Eclipse, point your update manager at the directory produced by the ant script
  
 *Option 3*:  Run as a separate Eclipse Application (instead of updating your Eclipse IDE).
+
 1. Make sure you have EUROPA checked out, built, and running.
-1. [Make sure](http://code.google.com/p/europa-pso/wiki/EuropaInstallation) EUROPA_HOME is on your LD_LIBRARY_PATH (PATH for Windows and DYLD_LIBRARY_PATH for Mac).
+1. [Make sure](Europa-Installation.md) EUROPA_HOME is on your LD_LIBRARY_PATH (PATH for Windows and DYLD_LIBRARY_PATH for Mac).
 - NOTE: for Mac to recognize the library path update, Eclipse needs to be started from the the command-line terminal windows (not by double-clicking on the Eclipse icon from Mac's Finder windows)
 1. You need the plugin to be at the root level, in order for things to run correctly. So:
 - File->Import->Existing Projects Into Worspace
@@ -59,15 +60,18 @@ Clicking in the outline navigates in the editor. Folding, control-clicking, and 
 
 Note: I am not an artist, so complains about ugly icons will not be accepted. Better icons will be very much appreciated. (TODO Update images with new icons)
 
-http://europa-pso.googlecode.com/svn/wiki/images/EclipseNddlEditor.png
+![EclipseNddlEditor]
+(images/EclipseNddlEditor.png)
 
 There is a new "Run as" action that shows up for NDDL files, both in the editor and in the Package Explorer. It creates a launch configuration and switches the perspective to NDDL model execution.
 
-http://europa-pso.googlecode.com/svn/wiki/images/EclipseRunAs.png
+![EclipseRunAs]
+(images/EclipseRunAs.png)
 
 Like the Swing version, it takes a NDDL file and a planner configuration file to run. In Swing these were passed from the command line. In Eclipse plugin they are part of a launch configuration
 
-http://europa-pso.googlecode.com/svn/wiki/images/LaunchConfiguration.png
+![LaunchConfiguration]
+(images/LaunchConfiguration.png)
 
 ## Run NDDL model perspective
 
@@ -75,8 +79,9 @@ http://europa-pso.googlecode.com/svn/wiki/images/LaunchConfiguration.png
 
 The Run as NDDL model perspective is the Eclipse version of the Swing PSDesktop user interface. The main difference is the new button that lets you start and stop the engine. The plugin can run multiple NDDL sessions at the same time. You can switch between them using the pulldown list. EUROPA sessions are also visible in the Debug perspective and can be killed or restarted from there.
 
-http://europa-pso.googlecode.com/svn/wiki/images/EclipseRunPerspective.png
+![EclipseRunPerspective]
+(images/EclipseRunPerspective.png)
 
 # Details
 
-See also [Developer Notes](JavaUINotes) for the various EUROPA Java UI interfaces.
+See also [Developer Notes](JavaUI-Notes.md) for the various EUROPA Java UI interfaces.

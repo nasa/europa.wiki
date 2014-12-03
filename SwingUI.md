@@ -14,10 +14,10 @@ The main class is **org.ops.ui.main.swing.PSDesktop**. It expects **LD_LIBRARY_P
 
 The main visible difference from the original [PSDesktop](PSUIDocs) is the Window menu, which allows to open/close various views. Custom views picked up by reflection will also be added here. Note that in Swing version all views are created at the start up and destroyed on exit. The check boxes in the menu control only visibility.
 
-http://europa-pso.googlecode.com/svn/wiki/images/SwingScreenshot.png
+![screenshot](images/SwingScreenshot.png)
 
-http://europa-pso.googlecode.com/svn/wiki/images/SwingGantt2.png
+![gantt](images/SwingGantt2.png)
 
 # Details
 
-See also [Developer Notes](JavaUINotes) for the various EUROPA Java UI interfaces.
+See also [Developer Notes](JavaUI-Notes.md) for the various EUROPA Java UI interfaces.

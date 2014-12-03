@@ -3,9 +3,10 @@
 # Introduction
 
 This page is to serve as developer notes for the three variants of the Java UI.  For usage instructions, see instead these pages:
-- [Eclipse Plugin (SWT)](EclipseIDE):  Edit NDDL, view schema, configure and run solver, and view solution details, all from within your Eclipse IDE.
-- [Java UI (Swing)](SwingUI):  View schema, configure and run solver, interact with EUROPA, and view solution details from a plain Java UI.
-- [Java PSUI (Swing)](PSUIDocs): Earlier implementation of Java UI.
+
+- [Eclipse Plugin (SWT)](EclipseIDE.md):  Edit NDDL, view schema, configure and run solver, and view solution details, all from within your Eclipse IDE.
+- [Java UI (Swing)](SwingUI.md):  View schema, configure and run solver, interact with EUROPA, and view solution details from a plain Java UI.
+- [Java PSUI (Swing)](PSUI-Docs.md): Earlier implementation of Java UI.
 
 # Original Design (Javier)
 

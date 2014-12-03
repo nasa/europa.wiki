@@ -2,12 +2,12 @@
 
 ### Background Concepts
 
-- [[Bak Planning Scheduling|Planning and Scheduling]]
-- [[Bak Constraint Satisfaction|Constraint Satisfaction Problems]]
-- [Simple Temporal Problems (Networks)](BakSTP)
+- [Planning and Scheduling](Bak-Planning-Scheduling.md)
+- [Constraint Satisfaction Problems](Bak-Constraint-Satisfaction.md)
+- [Simple Temporal Problems (Networks)](Bak-STP.md)
 
 ### Europa Overview
 
-- [[Bak Classical|Comparison With Classical Planners]]
-- [[Planning Approach|The Pieces: Plan Representation]]
-- [[Bak Problem Solving|Solving a Problem:  Automated Planning]]
+- [Comparison With Classical Planners](Bak-Classical.md)
+- [The Pieces: Plan Representation](Planning-Approach.md)
+- [Solving a Problem:  Automated Planning](Bak-Problem-Solving.md)

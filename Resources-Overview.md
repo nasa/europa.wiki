@@ -37,7 +37,7 @@ Reusables are resources which do not require production and generally limited on
 
 Unary reusable may only be accessed once per instance.
 
-## = Multi-Capacity
+### Multi-Capacity
 
 Multi-capacity reusables may be accessed more than once per instant.
 

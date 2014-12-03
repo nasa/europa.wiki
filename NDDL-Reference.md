@@ -1,6 +1,35 @@
 # NDDL Reference manual
 
-<wiki:toc max_depth="2" />
+<!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc/generate-toc again -->
+**Table of Contents**
+
+- [NDDL Reference manual](#nddl-reference-manual)
+- [Introduction](#introduction)
+- [Variables and Constraints](#variables-and-constraints)
+    - [Basic Declaration](#basic-declaration)
+    - [Arithmetic Constraints](#arithmetic-constraints)
+    - [User-defined Relations and Functions](#user-defined-relations-and-functions)
+- [Classes](#classes)
+    - [Basic Definition and Instantiation](#basic-definition-and-instantiation)
+    - [Composition and Construction](#composition-and-construction)
+    - [Token Types (Action and Predicate) Declaration](#token-types-action-and-predicate-declaration)
+    - [Inheritance](#inheritance)
+- [Rules](#rules)
+    - [Basic Rule Definition](#basic-rule-definition)
+    - [Slave Allocation and Temporal Relations](#slave-allocation-and-temporal-relations)
+    - [Variables and Constraints](#variables-and-constraints)
+    - [Guards](#guards)
+    - [Filtering](#filtering)
+    - [Iteration](#iteration)
+- [The NDDL Transaction Language](#the-nddl-transaction-language)
+    - [Type Closure](#type-closure)
+    - [Creating Tokens](#creating-tokens)
+    - [Specifying and Resetting Variables](#specifying-and-resetting-variables)
+    - [Operations on Tokens](#operations-on-tokens)
+    - [Token Relationships](#token-relationships)
+- [Summary](#summary)
+
+<!-- markdown-toc end -->
 
 # Introduction
 
@@ -90,6 +119,7 @@ NDDL and EUROPA are highly extendible. NDDL permits user-defined relations and f
 # Classes
 
 A class is a user-defined abstract data type that is used when either:
+
  1. The instances of the type are problem specific. For example, the set of *speeds* might be encoded in the model but the set of *locations* might be problem specific. However, the model will reference *locations* without knowledge or necessity of the instance details.
  1. The instances of the type have structure. For example, a *path* might include a *source*, *destination* and *cost*.
  1. The instances of the type have state that is temporally scoped (i.e. described by predicates).
@@ -97,15 +127,19 @@ A class is a user-defined abstract data type that is used when either:
 ## Basic Definition and Instantiation
 
 The simplest possible class can be introduced in a model thus: 
+
     class Foo {} // Declare a class Foo. It has no members and no custom constructor.
 
 Instances of classes are allocated when setting up a problem. An object (i.e. an instance of a class) is allocated with the imperative *new* operator:
+
     new Foo(); // Allocate an object of class Foo. Constructor for Foo has no arguments.
 
 There is no NDDL command to delete an object. All objects are uniquely named. If, as above, no name is provided, a unique name will be generated. A variable of a class is declared and instantiated with a base domain of all objects of that class that have been allocated.
+
     Foo f; // Allocate a variable whose domain is the set of all objects of class Foo.
 
 As with other variable declaration statements, the domain of the variable can be restricted:
+
     Foo f1 = new Foo(); // Allocate an object and an object variable. Restrict variable to singleton of new object.
     Foo f2 = f1; // Allocate a variable and restrict its domain to the object held in f1
 
@@ -178,21 +212,21 @@ Locations are modeled with a class *Location* which includes a string name as a 
         int arg1; // [-inf inf]
         float arg2 = [0.1 10.0]; // [0.1 10.0]
         bool arg3; // {false, true}
-        string arg4 = “STRING DEFAULT”;     // WARNING:  Cannot be changed to a different value later!
+        string arg4 = "STRING DEFAULT";     // WARNING:  Cannot be changed to a different value later!
         Bar arg5; // All instances of Bar by default 
         Bar arg6 = new Bar(); // A new instance always
     }
 
 Recall that *string* variables must always have explicit base domains (see our [warning](String-Warning.md)). In the case of *Location.name* in Figure 3, since no specific base domain was provided on declaration, NDDL requires a constructor to pass in a specific *name* on allocation. A constructor is invoked using the new operator first introduced in the previous section. For example:
 
-    Location l1 = new Location(“Hill”);
+    Location l1 = new Location("Hill");
 
 Constructor execution is procedural, meaning it proceeds line by line in the order of declaration. Constructor statements are limited to variable assignment. Notice in Figure 3 that more than one constructor is provided for class *Path*. This supports different modes of initialization. There is no limit to the number of constructors that can be defined for a class. Assignments in a constructor take precedence over default assignments made in member variable declarations.
 It is common practice to define a model in a separate file from an initial state description.  NDDL allows file inclusion as follows:
 
-    #include “PathNetwork.nddl”
-    Location l1 = new Location(“Hill”);
-    Location l2 = new Location(“Home”);
+    #include "PathNetwork.nddl"
+    Location l1 = new Location("Hill");
+    Location l2 = new Location("Home");
     Path p1 = new Path(l1, l2, 10);
 
 The above NDDL fragment allocates 2 locations and a single path between them with a cost of 10. Obviously, more elaborate path networks can be created using this pattern.
@@ -240,37 +274,40 @@ The NDDL listing in Figure 5 uses NDDL to construct a partial plan with:
 1. A set of Locations
 1. A single instance of a Rover which has its own Navigator
 1. 2 tokens, i.e. instances of predicates, for being at a *Rock* and later being at a *Lander*.
-```
-    // Include the model
-    #include "classes.1.nddl"
-    
-    // Allocate instances for this plan database
-    Location Hill = new Location("Hill");
-    Location Rock = new Location("Rock");
-    Location Lander = new Location("Lander");
-    
-    // Allocate a Rover which in turn allocates its navigator internally.
-    Rover rover = new Rover();
-    
-    // Indicate that the database is closed - no new objects can be created
-    close();
-    
-    // Now allocate instances of predicates i.e. tokens
-    
-    // Initial state, at time=0 are at a Rock
-    fact(rover.navigator.At t0);
-    t0.location.specify(Rock);
-    t0.start.specify(0);
-    
-    // Post a goal to be at Lander by time=1000
-    goal(rover.navigator.At t1);
-    t1.location.specify(Lander);
-    t1.start <= 1000;
-    
-    // Impose a temporal distance of between 20 and 100 time units between the end of the first token
-    // and the start of the second.
-    t0.end +  [20 100] == t1.start;
-```
+
+``
+
+     // Include the model
+     #include "classes.1.nddl"
+     
+     // Allocate instances for this plan database
+     Location Hill = new Location("Hill");
+     Location Rock = new Location("Rock");
+     Location Lander = new Location("Lander");
+     
+     // Allocate a Rover which in turn allocates its navigator internally.
+     Rover rover = new Rover();
+     
+     // Indicate that the database is closed - no new objects can be created
+     close();
+     
+     // Now allocate instances of predicates i.e. tokens
+     
+     // Initial state, at time=0 are at a Rock
+     fact(rover.navigator.At t0);
+     t0.location.specify(Rock);
+     t0.start.specify(0);
+     
+     // Post a goal to be at Lander by time=1000
+     goal(rover.navigator.At t1);
+     t1.location.specify(Lander);
+     t1.start <= 1000;
+     
+     // Impose a temporal distance of between 20 and 100 time units between the end of the first token
+     // and the start of the second.
+     t0.end +  [20 100] == t1.start;
+``
+
 **Figure 5**:  A partial plan for navigating from Rock to Lander
 
 A number of items are worth noting:
@@ -346,6 +383,7 @@ Figure 6 illustrates the application of inheritance. Note that in the derived cl
     Bar bar1 = new Bar();
     Bar bar2 = new Bar("hello");
     Bar bar3 = new Bar("goodbye", 10, 20.6, true);
+
 **Figure 6**:  An example of class inheritance which illustrates use of extends and super keywords.
 
 Semantically, inheritance defines an *isA* relationship between classes such that all instances of a derived class can be treated as instances of a parent class. The converse is not true. This has implications for populating object variables, which in turn impacts merging. For example, consider the following:
@@ -457,6 +495,7 @@ Inside actions, a slave can be optionally annotated as being a_condition_ or *ef
 ## Variables and Constraints
 
 The material presented above for handling variables and constraints at the global level applies equally in the context of rules. All variables accessible in a rule context can be incorporated into constraints in precisely the same manner as seen earlier. The scope for accessing variables in a rule includes:
+
  1. All token variables. All built-in and user-defined predicate parameters for the master token are accessible without qualification, or with explicit qualification using the keyword *this*.
  1. All global variables. All variables declared outside the scope of a class or predicate are considered global.
  1. All slave variables. All built-in and user-defined parameters on any slave token introduced in the rule and labeled. The label is required to reference a slave’s variables.
@@ -539,6 +578,7 @@ The general form is:
 The set must be closed and its contents cannot be further restricted through plan refinement. This is a subtle but important prohibition. Since a rule statement within a single iteration might include allocation of a constraint or token, a restriction on the set over which the iteration applied would then imply that a constraint or token be removed. This is non-monotonic. Instead, a lock constraint is imposed when imposes a lock on the set over which the iteration occurs once it is fired.
 
 **Note**: If you are using europa's built-in solver, you will want the solver to ignore the variable used to denote the set, you can do that by adding a filter in the built-in solver's [configuration file](Planner-Cfg.md). For example:
+
     <UnboundVariableManager>
         ...
         <FlawFilter var-match="hatches"/>
@@ -552,19 +592,19 @@ NDDL includes procedural extensions, referred to as the *NDDL Transaction Langua
 The NDDL transaction language has many applications. The most common one is the construction of an initial partial plan as an input to a solver. A second important application is to log transactions on the database for later replay. This is useful for copying a database, and for reproducing a state found through planning in a direct manner without having to search. It is also a potentially very useful integration mechanism for pushing updates to the database from external systems. Many of the available operations have been touched on in prior examples. This section presents the full language. The operations covered are:
 
 - **Type Operations**
-- *Closure* : Indicate that no new instances of a class shall be created. Unless explicitly closed, all types remain open.
+    - *Closure* : Indicate that no new instances of a class shall be created. Unless explicitly closed, all types remain open.
 - **Variable Operations**
-- *Creation* : Declare and define a global variable which can be referenced by subsequent statements in a transaction sequence or from within the model.
-- *Assignment and Un-assignment* : Commit to specific values or domains for any variable in the transaction sequence context and to withdraw that commitment.
-- *Constraint Creation* : Create an instance of a given registered constraint between any variables in the transaction sequence context.
+    - *Creation* : Declare and define a global variable which can be referenced by subsequent statements in a transaction sequence or from within the model.
+    - *Assignment and Un-assignment* : Commit to specific values or domains for any variable in the transaction sequence context and to withdraw that commitment.
+    - *Constraint Creation* : Create an instance of a given registered constraint between any variables in the transaction sequence context.
 - **Object Operations**
-- *Creation* : Allocate instances of any class declared in the model, using any of the declared constructors.
+    - *Creation* : Allocate instances of any class declared in the model, using any of the declared constructors.
 - **Token Operations**
-- *Creation* : Allocate instances of any predicate declared in the model.
-- *Activation and Deactivation* : Force a token to be active and the means to retract from this state.
-- *Merging and Splitting* : Force a token to be merged, and the means to retract from this state.
-- *Rejection and Reinstating* : Force a token to be rejected, and the means to retract from this state.
-- *Relations* : State temporal relations between tokens
+    - *Creation* : Allocate instances of any predicate declared in the model.
+    - *Activation and Deactivation* : Force a token to be active and the means to retract from this state.
+    - *Merging and Splitting* : Force a token to be merged, and the means to retract from this state.
+    - *Rejection and Reinstating* : Force a token to be rejected, and the means to retract from this state.
+    - *Relations* : State temporal relations between tokens
 
 We have already covered variable and constraint creation using the NDDL transaction language.  We showed:
 

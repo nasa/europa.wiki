@@ -1,14 +1,14 @@
 # Tristan's notes on Dynamics EUROPA
 
 
-Notes about the various ways the !DynamicEUROPA team uses and extends EUROPA for their applications
+Notes about the various ways the DynamicEUROPA team uses and extends EUROPA for their applications
 
 # TO DO
 
 Here are the high level pieces that would make their models, code, and lives simpler:
 
 - Concept of preferred values.  They use this for grounding a schedule for passive resource checking, but also for their min perturbation heuristic and probably for other things.
-- Possibility:  Mapping in !ConstraintEngine between !PSEntityKey and PSVarValue (or an entire domain).  When a user calls !ConstrainedVariable::updatePreference, the mapping in the !ConstraintEngine is added to.
+- Possibility:  Mapping in ConstraintEngine between PSEntityKey and PSVarValue (or an entire domain).  When a user calls ConstrainedVariable::updatePreference, the mapping in the ConstraintEngine is added to.
 - Eliminate need to separate active/passive checking by using timelines AND resources:
 1. Need to be able to turn off active enforcement while keeping passive checking (currently use separate guards on separate active/passive subgoals to do this).
 - Can we use ability to allow violations so they can do this?
@@ -23,22 +23,24 @@ They have unit-capacity reusables (called claims), multi-capacity reusables (cal
 
 
 For binary state resources, they use a single resource (I think this is extended to use multiple resources for a multi-state resource):
+
 - Assume that there will never be more than 1000 things requiring a given state at any time
-- Resource has bounds `[1000`](`0,)`
+- Resource has bounds `[0 1000]`
 - Something that turns off state uses 1000 units
 - Something requiring state uses 1 unit (so nothing requiring it can be scheduled when it's turned off)
 - They also need special math (in their SaturatedResource class), so that if the state gets turned off twice, it stays at 0, etc
 
 
 Concerns about SAVH resources, and their solutions:
+
 - Flow profile is too slow
-- SOLUTION: Use Timetable profile, which is fast, and will report all flaws they want because they specify all temporal variables (ie create singelton domains) before considering the profile.  Note that because they are grounding, they won't actually see a benefit from the !GroundedReusableProfile, which I had originally thought they needed.
-- Need to not have violations reported (they use old-style trick that is equivalent, I suspect, to our !OpenWorldFVDetector)
-- SOLUTION: Use the !OpenWorldFVDetector to get no flaws reported, assuming they have infinite limits on cumulative and instantaneous production/connsumption.  Even better, implement a FV variant that just doesn't report flaws at all!
+- SOLUTION: Use Timetable profile, which is fast, and will report all flaws they want because they specify all temporal variables (ie create singelton domains) before considering the profile.  Note that because they are grounding, they won't actually see a benefit from the GroundedReusableProfile, which I had originally thought they needed.
+- Need to not have violations reported (they use old-style trick that is equivalent, I suspect, to our OpenWorldFVDetector)
+- SOLUTION: Use the OpenWorldFVDetector to get no flaws reported, assuming they have infinite limits on cumulative and instantaneous production/connsumption.  Even better, implement a FV variant that just doesn't report flaws at all!
 - Because they use resources only for passive reporting, they don't want solver decision-resolution procedures for resource flaws (wasn't available in old-style resources)
-- SOLUTION: Use Flaw Filters that can be configured in !PlannerConfig.xml.
+- SOLUTION: Use Flaw Filters that can be configured in PlannerConfig.xml.
 - Need equivalent to their 'SaturatedResource' class for state resources
-- SOLUTION:  Port it to be a subclass of the new SAVH Resource, and register their !SaturatedResource class as part of their own module that gets registered before the engine is started.
+- SOLUTION:  Port it to be a subclass of the new SAVH Resource, and register their SaturatedResource class as part of their own module that gets registered before the engine is started.
 
 
 # Min Perturbations Heuristic
@@ -56,9 +58,9 @@ Their approach is three-pronged:
 1. Handle issues like failure to solve, etc
 1. Fill in return-values for scheduled and unscheduled activities
 1. **Solver changes:**  They use the built-in solver but:
-1. *Threats*  handled with custom !PriorityFlawHandler (registered as !PriorityMinPerturb) which uses !MinPerturb decision point to resolve threats.  This decision point compares potential added constraints (precedences) and orders based on how far involved tokens would have to move from reference schedule.
-1. *Open conditions* handled with !NearestMerge decision point (only for some of their applications, it appears - perhaps just !BedRest?), which uses reference times to determine order of merges to suggest (for each choice, it looks at how far the token would have to move from the reference time, and prefers small moves).
-1. *Unbound (temporal) variables* are left unbound (ie filtered by !SolverConfig.xml), so that the above code (fixViolations etc) can bound them according to the reference schedule.
+1. *Threats*  handled with custom PriorityFlawHandler (registered as PriorityMinPerturb) which uses MinPerturb decision point to resolve threats.  This decision point compares potential added constraints (precedences) and orders based on how far involved tokens would have to move from reference schedule.
+1. *Open conditions* handled with NearestMerge decision point (only for some of their applications, it appears - perhaps just BedRest?), which uses reference times to determine order of merges to suggest (for each choice, it looks at how far the token would have to move from the reference time, and prefers small moves).
+1. *Unbound (temporal) variables* are left unbound (ie filtered by SolverConfig.xml), so that the above code (fixViolations etc) can bound them according to the reference schedule.
 1. Temporal propagator specialization (getMinPerturbTimes) ??
 
 Note that while this is really only min perturbations for activity start times, it does leak over into making decisions about handling threats and open conditions.

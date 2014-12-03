@@ -6,15 +6,15 @@ A simple EUROPA example is described on the [[Quick Start|Quick Start]] page.  H
 
 ### Constraint Programming
 
-- **NQueens** : One of the [workhorses](http://en.wikipedia.org/wiki/Eight_queens_puzzle) of constraint programming. This problem consists of placing N queens on a chessboard in such a way that they don't attack each other. [More...](ExampleNQueens)
+- **NQueens** : One of the [workhorses](http://en.wikipedia.org/wiki/Eight_queens_puzzle) of constraint programming. This problem consists of placing N queens on a chessboard in such a way that they don't attack each other. [More...](ExampleN-Queens.md)
 
 ### Scheduling
 
-- **RCPSP** ( Resource Constrained Project Scheduling Problem) : A [well known problem](http://www.sciencedirect.com/science/article/pii/S0377221798002045) in the OR community that consists of scheduling a set of activities with temporal and resource constraints.  [More...](ExampleRCPSP)
+- **RCPSP** ( Resource Constrained Project Scheduling Problem) : A [well known problem](http://www.sciencedirect.com/science/article/pii/S0377221798002045) in the OR community that consists of scheduling a set of activities with temporal and resource constraints.  [More...](ExampleRCPSP.md)
 
 ### Planning
 
-- **Shopping**:  One way to implement the shopping example discussed in Russel and Norvig's AI textbook ([[Doc References|Russel/Norvig 1995]]).  They describe the problem as "Get a quart of milk and a bunch of bananas and a variable-speed cordless drill" and refer to it throughout chapter 11 (Planning). [[Example Shopping|More...]]
-- **Blocks World** : One of the [workhorses](http://en.wikipedia.org/wiki/Blocks_world) of early AI planners. This problem consists of building one or more vertical stacks of cubes (blocks) which sit on a table, using a robotic arm. [[Example Blocks World|More...]]
-- **Rover**: An in-depth tutorial describes how to design and implement a robotic (Mars Rover) planning problem.  Many of the example snippets on the [NDDL Reference](NDDLReference) page originate in this example. [[Example Rover|More...]]
+- **Shopping**:  One way to implement the shopping example discussed in Russel and Norvig's AI textbook [Russel/Norvig 1995](Doc-References.md).  They describe the problem as "Get a quart of milk and a bunch of bananas and a variable-speed cordless drill" and refer to it throughout chapter 11 (Planning). [More...](Example-Shopping.md)
+- **Blocks World** : One of the [workhorses](http://en.wikipedia.org/wiki/Blocks_world) of early AI planners. This problem consists of building one or more vertical stacks of cubes (blocks) which sit on a table, using a robotic arm. [More...](Example-Blocks-World.md)
+- **Rover**: An in-depth tutorial describes how to design and implement a robotic (Mars Rover) planning problem.  Many of the example snippets on the [NDDL Reference](NDDL-Reference.md) page originate in this example. [More...](Example-Rover.md)
   

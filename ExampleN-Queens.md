@@ -12,9 +12,11 @@ or, with the optimized version of EUROPA (it'll run much faster):
 
 You can move the queens by clicking on the board and look at the constraint violations by moving the mouse over the queens:
 
-http://europa-pso.googlecode.com/svn/wiki/images/Example-NQueens0.jpg
+![nqueens violations]
+(images/Example-NQueens0.jpg)
 
 You can run a Tabu search solver by going to the "Solver" tab and clicking on the "Solve" button.
 The arrows at the bottom will let you move through the history of improving solutions:
 
-http://europa-pso.googlecode.com/svn/wiki/images/Example-NQueens1.jpg
+![nqueens improving]
+(images/Example-NQueens1.jpg)

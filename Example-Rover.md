@@ -5,7 +5,7 @@
 
 This tutorial will step you through a simple EUROPA application to provide you with a solid understanding of the capabilities of EUROPA and how to approach modeling application domains. We begin by introducing the goal before stepping through the stages of creating a EUROPA application for it. 
 
-Note that this example has much in common with the nddl snippets used on the [NDDL Reference](NDDLReference) page.  EUROPA includes working code for this example in [this directory](http://code.google.com/p/europa-pso/source/browse/PLASMA/trunk/examples/Rover).
+Note that this example has much in common with the nddl snippets used on the [NDDL Reference](NDDL-Reference.md) page.  EUROPA includes working code for this example in [this directory](http://code.google.com/p/europa-pso/source/browse/PLASMA/trunk/examples/Rover).
 
 ## Overview of the Simple Planetary Rover Application
 
@@ -13,13 +13,22 @@ For many years NASA's Mars Exploratory Rover (MER) mission operated two rovers o
 
 To provide some context, the figure below shows NASA Ames' K9 rover that is used to experiment with advanced control concepts for future Mars rover missions. K9 is operating in a simulated Martian landscape (called Marscape) where it mirrors the MER mission. The first picture shows K9 in the context of its environments.  The second picture shows K9 placing its sensor on a rock.
 
-http://europa-pso.googlecode.com/svn/wiki/images/k9-rover-overview-photo.jpg  **Figure 1**:  K9 Rover at NASA Ames' Marscape while controlled by a EUROPA planner.
+![k9Overview]
+(images/k9-rover-overview-photo.jpg)
 
-http://europa-pso.googlecode.com/svn/wiki/images/k9-sensor-on-rock-photo.jpg  **Figure 2**:  K9 Rover Placing a sensor at NASA Ames' Marscape.
+**Figure 1**:  K9 Rover at NASA Ames' Marscape while controlled by a EUROPA planner.
+
+![k9SensorOnRock]
+(images/k9-sensor-on-rock-photo.jpg)
+
+**Figure 2**:  K9 Rover Placing a sensor at NASA Ames' Marscape.
 
 We will build a batch application where we provide an application domain model and problem definition to the planner. The planner must then generate a plan to solve the problem. The figure below shows the main inputs and outputs to our application.
 
-http://europa-pso.googlecode.com/svn/wiki/images/simple-sample-overview.jpg  **Figure 3**: Application overview
+![simpleSample]
+(images/simple-sample-overview.jpg)
+
+**Figure 3**: Application overview
 
 ## Application Domain Analysis
 
@@ -27,7 +36,10 @@ Developing EUROPA applications is a design task that requires judgement and mult
 
 The first stage is to draw a concept map of the entities in the application domain and their relationships. The figure below shows our concept map for the rover domain. We have identified locations and the paths between them as the key environment entities. The rover is the core vehicle, and includes possible commands scientists can issues, as well as subcomponents for the various things it can do. The navigator concept manages the location of the rover. The instrument concept will manage the instruments for sampling rocks.  The battery concept is included to provide a place for managing the power used by the other components of the rover. The Lander corresponds to the vehicle used to deliver the rover to the planet surface and provides a communication service that the rover can use to transmit information to earth.
 
-http://europa-pso.googlecode.com/svn/wiki/images/RoverConcept.jpg  **Figure 4**:  Rover Application Concept Diagram
+![rover concept]
+(images/RoverConcept.jpg)
+
+**Figure 4**:  Rover Application Concept Diagram
 
 The next decision is to identify the entities in our concept map that will describe changes in state of the rover as it moves around its environment and performs experiments. We call each entity a *timeline*. The concept is best introduced by example. The rover in our domain is the actor we will be planning for and will contain all the timelines. Analyzing the components of the rover produces the following breakdown of timelines:
 
@@ -39,7 +51,10 @@ The next decision is to identify the entities in our concept map that will descr
 
 The next stage is to identify the states that each timeline can be in. We call each state a *predicate*. The easiest way to identify the predicates is to think through the lifecycle of each timeline. The following figure shows the set of predicates we have identified on each timeline.
 
-http://europa-pso.googlecode.com/svn/wiki/images/RoverTimelines.jpg  **Figure 5**:  Initial Timelines and Predicates
+![rover timelines]
+(images/RoverTimelines.jpg)
+
+**Figure 5**:  Initial Timelines and Predicates
 
 Working from the top of the figure downwards:
 
@@ -53,7 +68,10 @@ As noted earlier, identifying the timelines and predicates is an iterative proce
 
 The next stage is to flesh out the properties of the predicates and the constraints between them. Using constraints among the predicates is the principal way to define acceptable behavior in the system (and disallow unacceptable behavior).
 
-http://europa-pso.googlecode.com/svn/wiki/images/RoverTakeSample.jpg  **Figure 6**:  Timelines and Predicates with Transitions between Predicates on each Timeline.
+![takeSample]
+(images/RoverTakeSample.jpg)
+
+**Figure 6**:  Timelines and Predicates with Transitions between Predicates on each Timeline.
 
 In the above figure, we show the constraints between the instrument *!TakeSample* command and other instrument timelines, using a variety of temporal relations.  The 'contained by' constraint indicates the instrument must be in the unstowed location for the duration of the *TakeSample* (but could be unstowed before and after as well).  The constraints with the !InstrumentState timeline show that when the *!TakeSample* starts, a *Placed* state must end ('met by'), and a *Sampling* state must begin; the use of 'equals' for the *Sampling* state indicates that it will begin and end at the same times as the *!TakeSample*.
 
@@ -98,7 +116,7 @@ The *Path* class connects pairs of locations and its implementation follows a si
     }
 ### Defining Resources
 
-We next encode the *Battery* that will be used to power the rover. EUROPA provides a *Reservoir* class for modeling consumable resources like batteries and fuel cells that have a numeric capacity that is produced and consumed during a plan. The *Battery* class specializes the general *Reservoir* class. It takes three arguments: an initial capacity *ic*, a minimum charge level _ll_min_ and a maximum charge level _ll_max_. The *Battery* constructor delegates the creation of an instance to its parent or super class, the general *Reservoir* class.  The *profieType* string is used to indicate to the EUROPA solver what type of algorithms to use for calculating resource flaws and inconsistencies ([[Europa Resources|more details]]).
+We next encode the *Battery* that will be used to power the rover. EUROPA provides a *Reservoir* class for modeling consumable resources like batteries and fuel cells that have a numeric capacity that is produced and consumed during a plan. The *Battery* class specializes the general *Reservoir* class. It takes three arguments: an initial capacity *ic*, a minimum charge level _ll_min_ and a maximum charge level _ll_max_. The *Battery* constructor delegates the creation of an instance to its parent or super class, the general *Reservoir* class.  The *profieType* string is used to indicate to the EUROPA solver what type of algorithms to use for calculating resource flaws and inconsistencies [more details](Europa-Resources.md).
 
     class Battery extends Reservoir 
     {
@@ -299,7 +317,7 @@ The definitions of the Rover actions will be familiar from previous predicates. 
       	eq(tx.quantity, path.cost);
     }
 
-Consider *!TakeSample* next. The contained_by constraint ensures that the Rover stay at one location throughout the sampling..  The equals constraint ensures that the instrument does indeed take the sample, and that it is taking a sample from the correct rock.  The condition allows the predicate to either meet a *!PhoneHome* or *!PhoneLander* predicate to transmit the results of the sampling back to earth. Either way can be used by the planner unless we set specify the value of the *OR* variable.
+Consider *!TakeSample* next. The contained_by constraint ensures that the Rover stay at one location throughout the sampling.  The equals constraint ensures that the instrument does indeed take the sample, and that it is taking a sample from the correct rock.  The condition allows the predicate to either meet a *!PhoneHome* or *!PhoneLander* predicate to transmit the results of the sampling back to earth. Either way can be used by the planner unless we set specify the value of the *OR* variable.
 
     Rover::TakeSample
     {
@@ -403,7 +421,9 @@ Run the example:
     % ant
 Click on "Go" in the solver dialog, then run "setupDesktop();" from the !BeanShell console.  You will see the resulting schedule for this particular example (windows have been rearranged in this screenshot to show everything):
 
-http://europa-pso.googlecode.com/svn/wiki/images/Rover.results3.png
+![rover results]
+(images/Rover.results3.png)
+
 **Figure 7**: EUROPA UI Showing a Rover domain solution
 
 A couple of observations:

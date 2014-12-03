@@ -1,7 +1,7 @@
 # Peng's page
 
-- [[Cygwininstall|Cygwin install]]
-- [Efficient plan](efficientplan)
-- [CppUnit install](cppunit)
-- [EUROPA intro](europaintro)
-- [Benchmarks](benchmarks)
+- [Cygwin install](Cygwininstall.md)
+- [Efficient plan](efficientplan.md)
+- [CppUnit install](cppunit.md)
+- [EUROPA intro](europaintro.md)
+- [Benchmarks](Benchmarks.md)

@@ -5,6 +5,7 @@
 [Bitten](http://bitten.edgewall.org/) is our continuous integration server, whenever changes are committed to the EUROPA repository, a new build on the different platforms supported is kicked off.
 
 At a high level, here is what the autobuild does :
+
 - Build the different variants (debug,optimized,profile) and library types (static,shared)
 - Run all regresion tests
 - Create binary distribution

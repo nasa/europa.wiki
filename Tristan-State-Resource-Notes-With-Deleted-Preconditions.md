@@ -1,12 +1,14 @@
 # Tristan's attempt to outline a possible approach to state resources.
 
 I have divided this approach into two pieces:
+
  1.  Calculating profiles.  They're not really profiles anymore, but it's similar, at least philosophically, to resource profile calculations.
  1.  Using profiles to calculate flaws and violations.
 
 At Jeremy's suggestion, I have tried to get everything working without too much concern for efficiency.  For example, the above separation may make it harder to do things efficiently, but the two pieces can be mixed without messing up the approach, I believe.
 
 Here are the transactions involved:
+
 - **SET:**  an instantaneous action that changes the state to some value.
 - **REQ, -REQ:**  the start and end points of a durative requirement (ie token) that the state be some value for the time between the REQ and -REQ transactions.
 - **PRE:**  a 'deleted precondition', or requirement that the state be some value at the instant before this transaction occurs.
@@ -18,6 +20,7 @@ NOTE:  In addition to a requirement on the previous state, a deleted preconditio
 # Calculating profiles
 
 As we pass through time, we update 4 sets whenever we hit one of the above six classes of time points:
+
 - **A:**  The set of possible SET instances that could be valid at this time.
 - **B:**  The set of REQ tokens that *might* be underway at this time.
 - **C:**  The set of REQ tokens that *must* be underway at this time.
@@ -27,6 +30,7 @@ As we pass through time, we update 4 sets whenever we hit one of the above six c
 ### Building A
 
 To build A, we start with the empty set for simplicity (having an initial state, or set of states is no different).  Then:
+
 - If we reach a SET(es), we add SET to A
 - If we reach a SET(ls), we can remove any SET' for which SET'(ls) < SET(es)  (Mike, this is equivalent to the bar we talked about)
 
@@ -35,12 +39,14 @@ If there is an initial state, or set of states, that can be represented with a S
 ### Building B
 
 To build B, we start with the empty set.  Then:
+
 - If we reach REQ(es), we add REQ
 - If we reach -REQ(ls), we remove REQ
 
 ### Building C
 
 To build C, we start with the empty set.  Then:
+
 - If we reach REQ(ls) and REQ(ls) < -REQ(es), we add REQ
 - If we reach -REQ(es) and REQ(ls) < -REQ(es), we remove REQ
 
@@ -49,6 +55,7 @@ Note that C is a subset of B.
 ### Building D
 
 To build D, we start with the empty set.  Then:
+
 - If we reach PRE(es), we add PRE
 - If we reach PRE(ls), we remove PRE
 
@@ -69,7 +76,7 @@ This can be broken into a number of cases:
    1.  If C contains REQ, and there is no SET in A whose value might match that of REQ, it is a violation.
    1.  If B contains REQ, and there is no SET in A whose value might match that of REQ, it is a flaw.
    1.  If B contains REQ, and there is any SET in A whose value might not match that of REQ, it is a flaw.
- 1.  **FV detection just within D: **  For any pair PRE and PRE' in D:
+ 1.  **FV detection just within D:**  For any pair PRE and PRE' in D:
     1.  It is a violation if they both *must* start at the same time and their precondition states *must* be different values.
     1.  The same thing with *might* and *must* is a flaw:  It is a flaw if they both *might* start at the same time and their precondition states *must* be different values.
     1.  The same thing with *must* and *might* is a flaw.

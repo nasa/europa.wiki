@@ -6,9 +6,9 @@ This page is old and should either be deprecated or revisitied in the context of
 
 EUROPA has some pre-defined multi-capacity numeric resources from which it is often useful to inherit:
 
-- **Resource**: Represents any resource and has a single predicate, {{{change}}}, used to represent additions or subtractions from the resource.
-- **Reusable**: Represents a renewable/reusable resource such as labor.  Has a {{{uses}}} predicate whose {{{quantity}}} field indicates the amount of resource used; the resource is used for the duration of the {{{uses}}} token and then is available again.
-- **Reservoir**: Represents a consumable resource such as battery power.  Has {{{produce}}} and {{{consume}}} predicates to represent increases and decreases, respectively, of the resource.
+- **Resource**: Represents any resource and has a single predicate, *change*, used to represent additions or subtractions from the resource.
+- **Reusable**: Represents a renewable/reusable resource such as labor.  Has a *uses* predicate whose *quantity* field indicates the amount of resource used; the resource is used for the duration of the *uses* token and then is available again.
+- **Reservoir**: Represents a consumable resource such as battery power.  Has *produce* and *consume* predicates to represent increases and decreases, respectively, of the resource.
 - **!UnaryResource**: A reusable, discrete, single-capacity resource and is efficiently supported using a timeline rather than independent consume and produce transactions.
 
 There are usually constraints on how resources can be used and produced.  The following member variables (all floats) represent those constraints and can be initialized in the class constructors or updated later:

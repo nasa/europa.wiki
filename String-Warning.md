@@ -9,9 +9,8 @@ Strings can therefore be appropriate for id-type member variables that will be s
 - Use symbolic enums instead, for cases where the values of the domain are known.
 - Similarly, you could specify possible values with each variable instance (although this is just like an enum with the disadvantage that you can't specify the domain once):
 
-    {{{
-string x = {"lions","tigers", "bears"};
-    }}}
+        string x = {"lions","tigers", "bears"};
+
 - Write custom code to update the domains when necessary.
 - Use the [StringData](http://code.google.com/p/europa-pso/source/browse/PLASMA/trunk/src/PLASMA/NDDL/base/StringData.nddl) class or a sub-class of it to get the base-domain updating behavior of open object types.
 

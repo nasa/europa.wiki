@@ -3,11 +3,11 @@
 
 # EUROPA's Built-in Solver
 
-**NOTE**: This section is still work in progress, most of the content below is extracted from the Solver design docs and we're still in the process of transforming them into end user documentation. Having said that, this should give you an idea of how the solver works. We realize this is still somehow crude, but hope that this solver description, along with the [[Planner Cfg|Built-in Solver Configuration]] section and the examples in the repository, will allow users, with some effort, to configure the solver for their own purposes.
+**NOTE**: This section is still work in progress, most of the content below is extracted from the Solver design docs and we're still in the process of transforming them into end user documentation. Having said that, this should give you an idea of how the solver works. We realize this is still somehow crude, but hope that this solver description, along with the [Built-in Solver Configuration](Planner-Cfg.md) section and the examples in the repository, will allow users, with some effort, to configure the solver for their own purposes.
 
 This document outlines the requirements and technical approach for controlling the search undertaken by the standard EUROPA solver. We assume a chronological-backtracking, heuristically guided, refinement search.  
 
-For an overview of how to configure the built-in solver using XML, see [[Planner Cfg|Built-in Solver Configuration]].
+For an overview of how to configure the built-in solver using XML, see [Built-in Solver Configuration](Planner-Cfg.md).
 
 ## Definitions
 
@@ -51,7 +51,7 @@ In general, there may be many sophisticated ways in which the scope of flaws for
 - Exclude all token flaws which can be rejected until there are no token flaws which cannot be rejected. This is a dynamic filter that should be re-evaluated as tokens change their state or are added to the plan database.
 - Exclude all start variables of all tokens of predicate *Bar* unless the start variable is a singleton or the level of the resource between the lower bound of the start variable, and a horizon *h* exceeds a given threshold. This is a dynamic filter.
 
-### = Observations =
+###  Observations 
 
 We consider that the requirements of scope specification can be considered in 2 parts:
 
@@ -68,7 +68,7 @@ There are many conceivable ways in which the next flaw to work on can be determi
 - Prefer Object Flaws with the least number of ordering choices.
 - Prefer token flaws most recently created. The rationale for this approach is to recognize that many goals in a plan may be quite independent of one another.
 
-### = Observations =
+###  Observations 
 
 One has to carefully consider the cost of computing sophisticated heuristics with their benefits. One should like to experiment with these matters as a planning problem is being tackled and the nature of the search is becoming apparent. Stronger heuristics may need to be introduced in a targetted fashion to address particularly troublesome aspects of the search. In contrast, cheap and naive methods may well suffice where choices seem to have little impact on the problem. Thus we have a few key points:
 
@@ -89,7 +89,7 @@ Once again there is quite a spectrum of complexity for resolving flaws. Here are
 - Prefer values on variables of tokens of predicate *Baz* which have the highest value for the function *func*.
 - Prefer resolving token flaws through merging over activation. This is based on the intuition that merging will produce a smaller plan.
 
-### = Observations =
+###  Observations 
 
 There is clearly a diversity of resolution schemes. Once again we see the need for a targetted approach allowing very specific and quite esoteric methods to be used and also for very straightforward methods to be used. The former are most likely relevant for key parts of the search, for whatever the purposes of the solver. We note the following additional points:
 

@@ -4,16 +4,19 @@
 # Benchmark problems to tackle with EUROPA
 
 **Constraint Programming**
+
 - [Constraint Programming Benchmark Library](http://www.csplib.org/)
 
 
 **Scheduling**
+
 - [ProGenMax](http://www.wior.uni-karlsruhe.de/LS_Neumann/Forschung/ProGenMax/?format=normal&lang=en) RCPSP problems
 - [PSLIB](http://129.187.106.231/psplib/) Various Scheduling problems
 - [Scheduling Problems from ICAPS07](http://www.ri.cmu.edu/pubs/pub_5866.html) Benchmark Problems for Oversubscribed Scheduling
 
 
 **International Planning Competition **
+
 - 2007 [paper](ftp://ftp.cs.yale.edu/pub/mcdermott/aipscomp-results.html) on comparing planners through their performance on these problems
 - [IPC-5 (2006)](http://zeus.ing.unibs.it/ipc-5/)
 - [IPC-4 (2004)](http://ls5-web.cs.uni-dortmund.de/~edelkamp/ipc-4/)
@@ -22,6 +25,7 @@
 - [IPC-1 (1998)](ftp://ftp.cs.yale.edu/pub/mcdermott/aipscomp-results.html)
 
 **Combinatorial Optimization**
+
 - [INFORMS links to OR problem instances](http://www2.informs.org/Resources/Resources/Problem_Instances/)
 - [J.E. Beasley's OR Library](http://people.brunel.ac.uk/~mastjjb/jeb/info.html)
 - [Discrete Location Problems](http://www.math.nsc.ru/AP/benchmarks/english.html) at the Sobolev Institute of Mathematics
@@ -29,6 +33,7 @@
 - [The TSP site at Georgia Tech](http://www.tsp.gatech.edu)
 
 **Games/Puzzles**
+
 - [Sokoban](http://en.wikipedia.org/wiki/Sokoban)
 - [Games Group](http://www.cs.ualberta.ca/~games) at U of Alberta
 
@@ -51,6 +56,7 @@
 # Related Systems
 
 maybe we can have an intern perform a systematic comparison at some point :
+
 - OR + CP Systems/Toolkits
 - [OscaR](https://bitbucket.org/oscarlib/oscar/wiki/Home): OR in Scala
 - [Google OR Tools](http://code.google.com/p/or-tools/)

@@ -4,15 +4,15 @@
 
 ## Overview
 
-EUROPA (Extensible Universal Remote Operations Planning Architecture) is a class library and tool set for building planners (and/or schedulers) within a Constraint-based Temporal Planning paradigm. Constraint-based Temporal Planning^1^ (and Scheduling) is a paradigm of planning based on an explicit notion of time and a deep commitment to a constraint-based formulation of planning problems. 
+EUROPA (Extensible Universal Remote Operations Planning Architecture) is a class library and tool set for building planners (and/or schedulers) within a Constraint-based Temporal Planning paradigm. Constraint-based Temporal Planning<sup>1</sup> (and Scheduling) is a paradigm of planning based on an explicit notion of time and a deep commitment to a constraint-based formulation of planning problems. 
 This paradigm has been successfully applied in a wide range of practical planning problems and has a legacy of success in NASA applications including :
 
-- Observation scheduling for the Hubble Telescope ([[Doc References|Muscettola 1998]])
-- Autonomous control of DS-1 ([[Doc References|ref?]])
-- Ground-based activity planning for MER ([[Doc References|Ai-Chang et al.]])
-- Autonomous control of EO-1 ([[Doc References|Tran et al. 2004]])
+- Observation scheduling for the Hubble Telescope ([Muscettola 1998](Doc-References.md))
+- Autonomous control of DS-1 ([ref?](Doc-References.md))
+- Ground-based activity planning for MER ([Ai-Chang et al.](Doc-References.md))
+- Autonomous control of EO-1 ([Tran et al. 2004](Doc-References.md))
 
-EUROPA is now at version 2 and is the successor of the original EUROPA which in turn was based upon HSTS ([[Doc References|Muscettola 1998]]). EUROPA offers capabilities in 3 key areas of problem solving:
+EUROPA is now at version 2 and is the successor of the original EUROPA which in turn was based upon HSTS ([Muscettola 1998](Doc-References)). EUROPA offers capabilities in 3 key areas of problem solving:
 
  1. **Representation:** EUROPA allows a rich representation for actions, states, resources and constraints that allows concise declarative descriptions of problem domains and powerful expressions of plan structure. This representation is supported with a high-level object-oriented modeling language for describing problem domains and data structures for instantiating and manipulating problem instances.
  1. **Reasoning:** Algorithms are provided which exploit the formal structure of problem representation to enforce domain rules and propagate consequences as updates are made to the problem state. These algorithms are based on logical inference and constraint-processing. In particular, specialized techniques are included for reasoning about temporal quantities and relations.
@@ -34,22 +34,22 @@ EUROPA has been used for a variety of missions, mission-oriented research, and d
 - [STAR](http://ic.arc.nasa.gov/tech/groups/index.php?gid=56&ta=3) Advanced Spaceflight Training Systems Development
 - [SACE](http://ase.arc.nasa.gov/news/story.php?id=478) Support for operation of the International Space Station's solar arrays
 - [Bedrest](http://www.bedreststudy.com) study at Johnson Space Center
-- [Mars ‘09? - MSL](http://mars.jpl.nasa.gov/msl/) : Support for planning and scheduling  for Mars Science Laboratory Science Operations
+- [Mars '09? - MSL](http://mars.jpl.nasa.gov/msl/) : Support for planning and scheduling  for Mars Science Laboratory Science Operations
 - [Crew Planning](http://www.nasa.gov/missions/shuttle/f_schedule.html) Research project on Planning and Scheduling for space missions
 - [T-REX](http://code.google.com/p/trex-autonomy) A model based executive that integrates planning and execution for autonomous mobile robots and things that seem just like them. TREX has been deployed at sea on AUVs and on land for mobile manipulation.
 - MER Tactical Activity Planning. EUROPA is the core planning technology behind MAPGEN, a decision support tool for generating detailed activity plans on a daily basis for the MER robotic mission to Mars.
-- Mars ‘03: MER –Mars Exploration Rover Science Operations
+- Mars ‘03: MER -Mars Exploration Rover Science Operations
 - On-board Planning and Plan Execution. EUROPA was the core planning technolgoy for deliberative and reactive planning on-board a variety of mobile robots. It has been fielded in the Atacama Desert and was the cornerstone of a 2005 milestone of human-robotic collaboration for the Collaborative Decision Systems program.
 - Mission Simulation. EUROPA was used to simulate a prospective robotic mission (LORAX) to the Antarctic for the purposes of system design evaluation.
-- Intelligent Distributed Execution Architecture (IDEA –EUROPA, EUROPA 2)
-- Earth-observing satellite scheduling project (EOS –EUROPA, EUROPA 2)
-- [SOFIA](http://www.nasa.gov/centers/ames/research/exploringtheuniverse/exploringtheuniverse-sofia.html) flight scheduling project (SOFIA –EUROPA)
-- Contingent Planning for ROVER operations (PiCO–EUROPA 2)
-- Personal Satellite Assistant (PSA –EUROPA)
-- Spoken Interface Prototype for PSA (RIALIST –EUROPA)
+- Intelligent Distributed Execution Architecture (IDEA-EUROPA, EUROPA 2)
+- Earth-observing satellite scheduling project (EOS-EUROPA, EUROPA 2)
+- [SOFIA](http://www.nasa.gov/centers/ames/research/exploringtheuniverse/exploringtheuniverse-sofia.html) flight scheduling project (SOFIA-EUROPA)
+- Contingent Planning for ROVER operations (PiCO-EUROPA 2)
+- Personal Satellite Assistant (PSA-EUROPA)
+- Spoken Interface Prototype for PSA (RIALIST-EUROPA)
 - IS Milestone (EUROPA 2, support ended in 2004)
 - [CDS](http://ti.arc.nasa.gov/projects/cds) Milestone (EUROPA 2, currently supporting)
-- DS1: RAX –Remote Agent Experiment (original version of technology)
+- DS1: RAX -Remote Agent Experiment (original version of technology)
 
 ## Acknowledgements
 
