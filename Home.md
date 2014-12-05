@@ -14,11 +14,11 @@ Welcome!  EUROPA is a framework to model and tackle problems in Planning, Schedu
 
 EUROPA was developed at NASA's Ames Research Center and is available under NASA's open source agreement [(NOSA)](http://opensource.arc.nasa.gov/page/nosa-software-agreement) 
 
-  |**Getting Started**|**Documentation**|**Development**|
-  |[Download](Europa-Download.md)|[Background/Overview](Europa-Background.md)|[Building EUROPA](Building-Europa.md)|
-  |[Installation](Europa-Installation.md)|[User Documentation](Europa-Docs.md)|[Automated Builds](Nightly-Builds.md)|
-  |[Quick Start](Quick-Start.md)|[Examples](Europa-Examples.md)|[Developer Notes](Misc-Development.md)|
-  ||[Publications](Europa-Publications.md)|[Product Roadmap](Europa-Roadmap.md)|
-  |||[People](Europa-Team.md)|
+|**Getting Started**|**Documentation**|**Development**|
+|[Download](Europa-Download.md)|[Background/Overview](Europa-Background.md)|[Building EUROPA](Building-Europa.md)|
+|[Installation](Europa-Installation.md)|[User Documentation](Europa-Docs.md)|[Automated Builds](Nightly-Builds.md)|
+|[Quick Start](Quick-Start.md)|[Examples](Europa-Examples.md)|[Developer Notes](Misc-Development.md)|
+||[Publications](Europa-Publications.md)|[Product Roadmap](Europa-Roadmap.md)|
+|||[People](Europa-Team.md)|
 
 For questions, please use the [europa-users](http://groups.google.com/group/europa-users) google group.
