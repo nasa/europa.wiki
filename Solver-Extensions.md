@@ -19,7 +19,7 @@ override the `FlawFilter::test` function.  Because !FlawFilter
 instances are created via a factory, the only argument your filter's
 constructor can take is a `const TiXmlElement&`, which will
 contain all of the available configuration information from the
-[planner configuration file](Planner-Cfg.md).  This XML data
+[planner configuration file](Planner-Cfg).  This XML data
 must be passed on to the base !FlawFilter constructor along with a
 boolean flag indicating whether or not it's "dynamic"--the return
 value of `FlawFilter::test` may change during search.
@@ -29,7 +29,7 @@ return true for any Entity to be filtered *out*.  One way to think
 of this is that the function returns true if the Entity is "caught" by
 the filter.
 
-Before it can be used in the [planner configuration file](Planner-Cfg.md), your filter must be registered as described below in the
+Before it can be used in the [planner configuration file](Planner-Cfg), your filter must be registered as described below in the
 [Component Registration](Solver-Extensions.md#Component_Registration) section. 
 
 ## Adding a Decision Point
@@ -82,7 +82,7 @@ the priority of a flaw involving a particular
 flaws with lower priority values are resolved before those with higher
 values.
 
-Before it can be used in the [planner configuration file](Planner-Cfg.md), your flaw handler must be registered as described in the
+Before it can be used in the [planner configuration file](Planner-Cfg), your flaw handler must be registered as described in the
 [Component Registration](Solver-Extensions.md#Component_Registration) section. 
 
 ## Adding a Flaw Manager
@@ -107,7 +107,7 @@ these.  For example, the
 adds checking to determine if the potential flaw is a token as well as
 delegating to the base function.
 
-Before it can be used in the [planner configuration file](Planner-Cfg.md), your flaw manager must be registered as described in the
+Before it can be used in the [planner configuration file](Planner-Cfg), your flaw manager must be registered as described in the
 [Component Registration](Solver-Extensions.md#Component_Registration) section. 
 
 

@@ -20,4 +20,4 @@ The main visible difference from the original [PSDesktop](PSUIDocs) is the Windo
 
 # Details
 
-See also [Developer Notes](JavaUI-Notes.md) for the various EUROPA Java UI interfaces.
+See also [Developer Notes](JavaUI-Notes) for the various EUROPA Java UI interfaces.

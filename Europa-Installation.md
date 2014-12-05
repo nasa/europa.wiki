@@ -18,7 +18,7 @@ EUROPA is currently supported on Linux (Mac OS, Windows and Solaris are nominall
 
 ## Installing Europa
 
-After downloading the appropriate EUROPA distribution for your system (available [here](Europa-Download.md)), just unzip and  set the EUROPA_HOME environment variable.
+After downloading the appropriate EUROPA distribution for your system (available [here](Europa-Download)), just unzip and  set the EUROPA_HOME environment variable.
 For example, assuming that you have the EUROPA distribution in your ~/tmp directory and want to install EUROPA in your ~/europa directory, using bash you would do (modify appropriately for your os+shell)  :
 
     % mkdir ~/europa
@@ -29,13 +29,13 @@ For example, assuming that you have the EUROPA distribution in your ~/tmp direct
     % export DYLD_BIND_AT_LAUNCH=YES                                  # Only needed on Mac OS X
 
 
-You are now ready to use EUROPA. If you are new to EUROPA, you are ready to create your first EUROPA project, as described in the [Quick Start](Quick-Start.md)
+You are now ready to use EUROPA. If you are new to EUROPA, you are ready to create your first EUROPA project, as described in the [Quick Start](Quick-Start)
 
 ## Static Libraries
 
 The basic EUROPA distribution contains shared libraries only, static libraries are bundled in a separate zip file (they would otherwise more than double the size of the EUROPA distribution).
 
-If you want to use static libraries, get the appropriate zip file from the [download page](Europa-Download.md) then unzip it under your $EUROPA_HOME directory, the libraries will be put in the $EUROPA_HOME/lib directory.
+If you want to use static libraries, get the appropriate zip file from the [download page](Europa-Download) then unzip it under your $EUROPA_HOME directory, the libraries will be put in the $EUROPA_HOME/lib directory.
 
 To continue the example above, this is how you would add the corresponding static libraries to your EUROPA installation :
 

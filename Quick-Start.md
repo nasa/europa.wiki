@@ -1,6 +1,6 @@
 # EUROPA Quick Start
 
-This tutorial provides just enough information for you to create and run simple planning problems using EUROPA.  Once you're familiar with the basics, see the [Documentation](Europa-Docs.md) page for more details.
+This tutorial provides just enough information for you to create and run simple planning problems using EUROPA.  Once you're familiar with the basics, see the [Documentation](Europa-Docs) page for more details.
 
 EUROPA can be used to solve Constraint Programming, Scheduling and Planning problems. For the purposes of this Quick Start guide we will use a simple planning problem.
 
@@ -12,7 +12,7 @@ These are the typical steps a EUROPA user will follow to solve a problem :
 - Inspect the plan and possibly modify the problem, tune the solver and re-plan
 - When the model and the solver are working as expected, embed them into a larger application
 
-To try the steps below yourself, you must have already [downloaded](Europa-Download.md) and [installed](Europa-Installation.md) EUROPA.
+To try the steps below yourself, you must have already [downloaded](Europa-Download) and [installed](Europa-Installation) EUROPA.
 
 For our example, assume that we want a plan to turn a light bulb on and off.  Here are the steps to take (the files for this example can be found [here](http://code.google.com/p/europa-pso/source/browse/PLASMA/trunk/examples/Light)):
 
@@ -75,7 +75,7 @@ The New Domain Description Language (NDDL) is a simple but powerful language use
     
 # Instantiate and run a Solver
 
-EUROPA comes with a simple script called [makeproject](Makeproject-Page.md) which generates the minimal C++ and Java applications to run a planner on your model. You can then tailor those applications to your own purposes, or use them as an example to embed EUROPA into your own application. This will create a new project called Light in your ~/Light directory :
+EUROPA comes with a simple script called [makeproject](Makeproject-Page) which generates the minimal C++ and Java applications to run a planner on your model. You can then tailor those applications to your own purposes, or use them as an example to embed EUROPA into your own application. This will create a new project called Light in your ~/Light directory :
 
     % $EUROPA_HOME/bin/makeproject Light ~
 
@@ -133,12 +133,12 @@ You can now see that the planner decided that :
 
 Sometimes, what we have done so far is all you may want to do : create a model, a problem instance, generate a plan, visualize the results, and perhaps dump them to a file. In other cases you may want to embed this model as part of a bigger application. In that case, you will need to link in EUROPA as a library into your application and use the programmatic API (Java or C++) to perform the steps described above, you can see how this is done for this particular example in [C++](http://code.google.com/p/europa-pso/source/browse/PLASMA/trunk/examples/Light/Light-Main.cc) and [Java](http://code.google.com/p/europa-pso/source/browse/PLASMA/trunk/examples/Light/java/Light/Main.java) (the Java version uses scripting, so Main.java is complemented by [Light.bsh](http://code.google.com/p/europa-pso/source/browse/PLASMA/trunk/examples/Light/Light.bsh)).
 
-The details of how to embed EUROPA into your application are provided [here.](EmbeddingEUROPA.md)
+The details of how to embed EUROPA into your application are provided [here.](EmbeddingEUROPA)
 
 # Next Steps
 
-- See the [Examples](Europa-Examples.md) page for more advanced examples that can serve as starting points for your own model, or just to learn more about what EUROPA can do.
-- Read a high-level overview of the [planning components](Planning-Approach.md) in EUROPA.
-- Learn the [details](Europa-Docs.md) about modeling in NDDL, configuring the built-in solver, extending EUROPA with custom constraints/solvers/etc and using EUROPA's debugging tools.
-- How to create your own [makeproject project.](Makeproject-Page.md)
-- How to [embed](EmbeddingEUROPA.md) your model into a C++ or Java application.
+- See the [Examples](Europa-Examples) page for more advanced examples that can serve as starting points for your own model, or just to learn more about what EUROPA can do.
+- Read a high-level overview of the [planning components](Planning-Approach) in EUROPA.
+- Learn the [details](Europa-Docs) about modeling in NDDL, configuring the built-in solver, extending EUROPA with custom constraints/solvers/etc and using EUROPA's debugging tools.
+- How to create your own [makeproject project.](Makeproject-Page)
+- How to [embed](EmbeddingEUROPA) your model into a C++ or Java application.

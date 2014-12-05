@@ -5,7 +5,7 @@
 *Option 1*:  Add plugin to existing Eclipse IDE.  Recommended.
 
 1. Make sure you have EUROPA installed and running.
-1. [Make sure](Europa-Installation.md) EUROPA dynamic libraries are in LD_LIBRARY_PATH (PATH for Windows  and DYLD_LIBRARY_PATH for Mac) for Eclipse.
+1. [Make sure](Europa-Installation) EUROPA dynamic libraries are in LD_LIBRARY_PATH (PATH for Windows  and DYLD_LIBRARY_PATH for Mac) for Eclipse.
 - NOTE: for Mac to recognize the library path update, Eclipse needs to be started from the the command-line terminal windows (not by double-clicking on the Eclipse icon from Mac's Finder windows)
 1. [Download](http://code.google.com/p/europa-pso/downloads/list) the version of the Eclipse plugin that is compatible with your version of EUROPA.
 1. Put the downloaded **.jar** file into your Eclipse dropins directory.
@@ -14,7 +14,7 @@
 *Option 2*:  Build the plugin site yourself, and add plugin to existing Eclipse IDE.
 
 1. Make sure you have EUROPA installed, and running.
-1. [Make sure](Europa-Installation.md) EUROPA dynamic libraries are in LD_LIBRARY_PATH (PATH for Windows and DYLD_LIBRARY_PATH for Mac) for Eclipse.
+1. [Make sure](Europa-Installation) EUROPA dynamic libraries are in LD_LIBRARY_PATH (PATH for Windows and DYLD_LIBRARY_PATH for Mac) for Eclipse.
 - NOTE: for Mac to recognize the library path update, Eclipse needs to be started from the the command-line terminal windows (not by double-clicking on the Eclipse icon from Mac's Finder windows)
 1. Check out EUROPA plugin code
 1. Build the Eclipse plugin update site (there is an ant target for that in build.xml)
@@ -25,7 +25,7 @@
 *Option 3*:  Run as a separate Eclipse Application (instead of updating your Eclipse IDE).
 
 1. Make sure you have EUROPA checked out, built, and running.
-1. [Make sure](Europa-Installation.md) EUROPA_HOME is on your LD_LIBRARY_PATH (PATH for Windows and DYLD_LIBRARY_PATH for Mac).
+1. [Make sure](Europa-Installation) EUROPA_HOME is on your LD_LIBRARY_PATH (PATH for Windows and DYLD_LIBRARY_PATH for Mac).
 - NOTE: for Mac to recognize the library path update, Eclipse needs to be started from the the command-line terminal windows (not by double-clicking on the Eclipse icon from Mac's Finder windows)
 1. You need the plugin to be at the root level, in order for things to run correctly. So:
 - File->Import->Existing Projects Into Worspace
@@ -84,4 +84,4 @@ The Run as NDDL model perspective is the Eclipse version of the Swing PSDesktop 
 
 # Details
 
-See also [Developer Notes](JavaUI-Notes.md) for the various EUROPA Java UI interfaces.
+See also [Developer Notes](JavaUI-Notes) for the various EUROPA Java UI interfaces.

@@ -14,7 +14,7 @@ PSDesktop takes 2 arguments :
 
 There several ways to run PSDesktop (the last two have not been tested recently):
     
-- run [makeproject](Makeproject-Page.md) then go to the new project directory and run "ant", or
+- run [makeproject](Makeproject-Page) then go to the new project directory and run "ant", or
 - if you don't want to create a new project, copy [.ant.psui.properties](http://code.google.com/codesearch#B2TcGbQICeg/PLASMA/trunk/src/PLASMA/System/component/PSUI/.ant.psui.properties) to your home directory, modify appropriately and run "ant" from [$EUROPA_HOME/../../src/PLASMA/System/component/PSUI](http://code.google.com/codesearch#B2TcGbQICeg/PLASMA/trunk/src/PLASMA/System/component/PSUI/), or
 - create your own Java project from scratch and include nddl.jar,PSEngine.jar and PSUI.jar (all found under $EUROPA_HOME/dist/europa/lib) in your classpath. Also make sure that you LD_LIBRARY_PATH includes the library directory. You'll want to run org.ops.psui.PSDesktop.main()
 

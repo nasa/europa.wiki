@@ -7,4 +7,4 @@ Download the file that corresponds to your platform:
 
 EUROPA is packaged as set of shared libraries, which should satisfy most users' needs. Get the static libraries bundle only if you intend to use EUROPA that way.
 
-If your platform does not appear here, you can build EUROPA yourself as described [here](Building-Europa.md)
+If your platform does not appear here, you can build EUROPA yourself as described [here](Building-Europa)

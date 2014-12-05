@@ -3,7 +3,7 @@
 
 # Embedding EUROPA
 
-EUROPA comes with a tool called [makeproject](Makeproject-Page.md), which will generate C++ and Java projects for you.
+EUROPA comes with a tool called [makeproject](Makeproject-Page), which will generate C++ and Java projects for you.
 
 They both illustrate how you can perform the full application cycle : 
 
@@ -16,7 +16,7 @@ They both illustrate how you can perform the full application cycle :
 
 ## Using the C++ API
 
-Take a look at the main() program that [makeproject](Makeproject-Page.md) generates for the C++ project : [Main.cc](http://code.google.com/p/europa-pso/source/browse/PLASMA/trunk/bin/.makeproject/Template-Main.cc)
+Take a look at the main() program that [makeproject](Makeproject-Page) generates for the C++ project : [Main.cc](http://code.google.com/p/europa-pso/source/browse/PLASMA/trunk/bin/.makeproject/Template-Main.cc)
 
 The [interface is the official interface for EUROPA clients, it is the recommended way to use EUROPA. This interface is very straightforward and allows you to run the entire application cycle described above. This abstraction layer will isolate your client code from most changes in the internals of the EUROPA implementation, it is also designed for easy mapping to other languages using [SWIG](http://www.swig.org SWIG)(PSEngine).
 
@@ -26,9 +26,9 @@ If you're planning to write your application in a language other than C++, the c
 
 The interface is automatically mapped to Java using [SWIG](http://www.swig.org SWIG) PSEngine.
 
-Take a look at the main() program that [makeproject](Makeproject-Page.md) generates for the Java project : [Main.java](http://code.google.com/p/europa-pso/source/browse/PLASMA/trunk/examples/Light/java/Light/Main.java)
+Take a look at the main() program that [makeproject](Makeproject-Page) generates for the Java project : [Main.java](http://code.google.com/p/europa-pso/source/browse/PLASMA/trunk/examples/Light/java/Light/Main.java)
 
-[makeproject](Makeproject-Page.md) uses a combination of Java and [BeanShell](http://www.beanshell.org) scripting to achieve its goal, if you put everything together in a single Java program it would look something like this :
+[makeproject](Makeproject-Page) uses a combination of Java and [BeanShell](http://www.beanshell.org) scripting to achieve its goal, if you put everything together in a single Java program it would look something like this :
 
     
     import org.ops.ui.util.LibraryLoader;

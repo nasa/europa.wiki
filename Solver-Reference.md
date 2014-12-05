@@ -3,11 +3,11 @@
 
 # EUROPA's Built-in Solver
 
-**NOTE**: This section is still work in progress, most of the content below is extracted from the Solver design docs and we're still in the process of transforming them into end user documentation. Having said that, this should give you an idea of how the solver works. We realize this is still somehow crude, but hope that this solver description, along with the [Built-in Solver Configuration](Planner-Cfg.md) section and the examples in the repository, will allow users, with some effort, to configure the solver for their own purposes.
+**NOTE**: This section is still work in progress, most of the content below is extracted from the Solver design docs and we're still in the process of transforming them into end user documentation. Having said that, this should give you an idea of how the solver works. We realize this is still somehow crude, but hope that this solver description, along with the [Built-in Solver Configuration](Planner-Cfg) section and the examples in the repository, will allow users, with some effort, to configure the solver for their own purposes.
 
 This document outlines the requirements and technical approach for controlling the search undertaken by the standard EUROPA solver. We assume a chronological-backtracking, heuristically guided, refinement search.  
 
-For an overview of how to configure the built-in solver using XML, see [Built-in Solver Configuration](Planner-Cfg.md).
+For an overview of how to configure the built-in solver using XML, see [Built-in Solver Configuration](Planner-Cfg).
 
 ## Definitions
 

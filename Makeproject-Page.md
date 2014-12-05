@@ -24,10 +24,10 @@ This will create the following files :
   |<project>-Main.cc|Main C++ program that embeds EUROPA and will load your model, the initial state and will run the planner in batch mode|
   |java/<project>/Main.java|Main Java program that embeds EUROPA and will load your model, the initial state and will allow you to run the planner interactively|
   | `<`project`>`.bsh | [BeanShell](http://www.beanshell.org) script that will be executed by the Java main program | 
-  | [PlannerConfig.xml](Planner-Cfg.md) | Solver configuration file | 
-  | [Debug.cfg](Debug-Cfg.md) | Logging configuration file |
-  | [NDDL.cfg](Nddl-Cfg.md) | NDDL parser configuration file |
-  | [PlanWorks.cfg](Plan-Works-Cfg.md) | !PlanWorks output configuration file |
+  | [PlannerConfig.xml](Planner-Cfg) | Solver configuration file | 
+  | [Debug.cfg](Debug-Cfg) | Logging configuration file |
+  | [NDDL.cfg](Nddl-Cfg) | NDDL parser configuration file |
+  | [PlanWorks.cfg](Plan-Works-Cfg) | !PlanWorks output configuration file |
   | Jamfile, Jamrules | Build files for C++ project |
   | build.xml, build.properties | Build files for Java project |
 

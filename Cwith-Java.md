@@ -1,6 +1,6 @@
 # Example of accessing custom C++ code from Java.
 
-A new project automatically includes its own module that is loaded into the EUROPA engine and stub C++ files to hold custom code (see [makeproject](Makeproject-Page.md)). How to easily extend EUROPA itself with C++ code is shown (here)[Custom-Constraints.md].  However, we have also made it easy to access your custom C++ code from Java.  Consider the ExampleCustomConstraint project [here](http://code.google.com/p/europa-pso/source/browse/#svn/benchmarks/tags/EUROPA-2.2/ExampleCustomConstraint), which can be downloaded with:
+A new project automatically includes its own module that is loaded into the EUROPA engine and stub C++ files to hold custom code (see [makeproject](Makeproject-Page)). How to easily extend EUROPA itself with C++ code is shown (here)[Custom-Constraints.md].  However, we have also made it easy to access your custom C++ code from Java.  Consider the ExampleCustomConstraint project [here](http://code.google.com/p/europa-pso/source/browse/#svn/benchmarks/tags/EUROPA-2.2/ExampleCustomConstraint), which can be downloaded with:
 
     svn co http://europa-pso.googlecode.com/svn/benchmarks/tags/EUROPA-2.2/ExampleCustomConstraint ExampleCustomConstraint
 

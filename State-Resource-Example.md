@@ -2,7 +2,7 @@
 
 # Faking a Binary State Resource in EUROPA
 
-While we hope to get a truly generic version of state resources included in EUROPA (see Possible New Features at bottom of [this page](Europa-Resources.md)), this page describes:
+While we hope to get a truly generic version of state resources included in EUROPA (see Possible New Features at bottom of [this page](Europa-Resources)), this page describes:
 
 - How a binary resource (ie something that can be on/off) can be faked easily using the existing framework, and
 - How profiles can be subclassed to get different behavior.

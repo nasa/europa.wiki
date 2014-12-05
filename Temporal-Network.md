@@ -2,7 +2,7 @@
 
 # Temporal Network Overview
 
-The temporal network is responsible for efficiently ensuring consistency with temporal constraints. To use the temporal network, one instantiates a !TemporalPropagator, which will register itself with a supplied constraint engine. One can attach a listener to the temporal network in order to monitor events in the temporal network. There is also a special purpose temporal advisor defined for the [STP](BakSTP.md) as part of the !TemporalNetwork module.
+The temporal network is responsible for efficiently ensuring consistency with temporal constraints. To use the temporal network, one instantiates a !TemporalPropagator, which will register itself with a supplied constraint engine. One can attach a listener to the temporal network in order to monitor events in the temporal network. There is also a special purpose temporal advisor defined for the [STP](BakSTP) as part of the !TemporalNetwork module.
 
 ## API
 

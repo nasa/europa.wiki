@@ -33,15 +33,15 @@
 
 # Introduction
 
-NDDL (pronounced 'noodle') is a domain description language used to model hybrid systems and the context in which they operate. NDDL is based on a number of concepts described  [here](Planning-Approach.md). The reader is strongly advised to review that material prior to working through this chapter.
+NDDL (pronounced 'noodle') is a domain description language used to model hybrid systems and the context in which they operate. NDDL is based on a number of concepts described  [here](Planning-Approach). The reader is strongly advised to review that material prior to working through this chapter.
 
-NDDL is introduced here in a bottom up fashion, starting with variables and constraints, moving onto classes of increasing sophistication, and then exploring the expressive language for writing rules. The NDDL transaction language for allocating elements of a partial plan in a plan database is used throughout in support of examples, and detailed more comprehensively at the end of the chapter.  Note that many of the code snippets used as examples here originate in the [Mars Rover example/tutorial](Example-Rover.md).
+NDDL is introduced here in a bottom up fashion, starting with variables and constraints, moving onto classes of increasing sophistication, and then exploring the expressive language for writing rules. The NDDL transaction language for allocating elements of a partial plan in a plan database is used throughout in support of examples, and detailed more comprehensively at the end of the chapter.  Note that many of the code snippets used as examples here originate in the [Mars Rover example/tutorial](Example-Rover).
 
 # Variables and Constraints
 
 Variables and constraints are the basic building blocks of EUROPA. They can be introduced in a number of ways, and in a range of scopes. The following basic forms for variable declaration are supported:
 
-- *type label*: Declares a variable of type *type* with the name *label* and allocates a default domain as the base domain based on the type. The available primitive types are: *int*, *float*, *bool* and *string*. In addition, a type can be a user-defined enumeration or class. The default base domain for *int* is *`[-inf +inf]`*, and for *float* it is *`[-inff +inff]`* i.e. from negative to positive infinity. Variables of type *bool* have a base domain of *{false, true}*. Variables of type *string* are a special case requiring a singleton value on declaration (see our [warning](String-Warning.md)).
+- *type label*: Declares a variable of type *type* with the name *label* and allocates a default domain as the base domain based on the type. The available primitive types are: *int*, *float*, *bool* and *string*. In addition, a type can be a user-defined enumeration or class. The default base domain for *int* is *`[-inf +inf]`*, and for *float* it is *`[-inff +inff]`* i.e. from negative to positive infinity. Variables of type *bool* have a base domain of *{false, true}*. Variables of type *string* are a special case requiring a singleton value on declaration (see our [warning](String-Warning)).
 - *type label = value*: Declares a variable of type *type* with the name *label* and sets the base domain to the singleton value given by *value*.
 - *type label = domain*: Declares a variable of type *type* with the name *label* and sets the base domain to *domain*. For *int* and *float* the domain is described as an interval.
 
@@ -103,7 +103,7 @@ Disjunctions are also permitted:
 
 ## User-defined Relations and Functions
 
-NDDL and EUROPA are highly extendible. NDDL permits user-defined relations and functions to be directly integrated, one they have been registered with the [EUROPA constraint engine](Constraint-Registration.md). *Constraints* refer to relationships that apply among variables without any particular return type. For example:
+NDDL and EUROPA are highly extendible. NDDL permits user-defined relations and functions to be directly integrated, one they have been registered with the [EUROPA constraint engine](Constraint-Registration). *Constraints* refer to relationships that apply among variables without any particular return type. For example:
 
     int a, b, c;
     some_constraint_name(a, b, c);
@@ -217,7 +217,7 @@ Locations are modeled with a class *Location* which includes a string name as a 
         Bar arg6 = new Bar(); // A new instance always
     }
 
-Recall that *string* variables must always have explicit base domains (see our [warning](String-Warning.md)). In the case of *Location.name* in Figure 3, since no specific base domain was provided on declaration, NDDL requires a constructor to pass in a specific *name* on allocation. A constructor is invoked using the new operator first introduced in the previous section. For example:
+Recall that *string* variables must always have explicit base domains (see our [warning](String-Warning)). In the case of *Location.name* in Figure 3, since no specific base domain was provided on declaration, NDDL requires a constructor to pass in a specific *name* on allocation. A constructor is invoked using the new operator first introduced in the previous section. For example:
 
     Location l1 = new Location("Hill");
 
@@ -233,7 +233,7 @@ The above NDDL fragment allocates 2 locations and a single path between them wit
 
 ## Token Types (Action and Predicate) Declaration
 
-Thus far, the discussion of classes has been limited to problem domain elements without any temporal context. As was described in the [EUROPA Overview](Planning-Approach.md), a Token is an entity that contains a set of attributes (variables) and has a temporal extent. Tokens can be used to represent temporally qualified actions that an object can perform and temporally qualified states that an object can be in. Consequently, in a NDDL model, Token Types provide the means to describe the types of actions and states needed to describe a domain. 
+Thus far, the discussion of classes has been limited to problem domain elements without any temporal context. As was described in the [EUROPA Overview](Planning-Approach), a Token is an entity that contains a set of attributes (variables) and has a temporal extent. Tokens can be used to represent temporally qualified actions that an object can perform and temporally qualified states that an object can be in. Consequently, in a NDDL model, Token Types provide the means to describe the types of actions and states needed to describe a domain. 
 In this next example, consider a *Navigator* with the simple behavior of being *At* a *Location* or *Going* from one *Location* to another. The NDDL model given in Figure 4 extends the path network model to include the classes and token types required for navigation.
 
     // Include prior model file, re-using the definition of Location
@@ -267,7 +267,7 @@ In this next example, consider a *Navigator* with the simple behavior of being *
     }
 **Figure 4**: Navigation support
 
-Note that declaration of arguments to a Token Type follow patterns of variable declaration and allocation already described, including implicit and explicit base domain specifications. However, the *new* operator is not permitted. Note also that there may be cases where relationships exist among Token Type arguments. These are examples of internal token relationships discussed in 3.2. They are defined in the Token Type declaration itself as constraints in the same way that constraints were introduced in prior sections. This example prohibits going to a location one is presently at by posting a constraint in the body of the predicate declaration which imposes the relation that its arguments are not equal (!=). Finally, notice that the *Navigator* class extends a *Timeline*. Thus it inherits semantics of mutual exclusion described in the [EUROPA Overview](Planning-Approach.md).
+Note that declaration of arguments to a Token Type follow patterns of variable declaration and allocation already described, including implicit and explicit base domain specifications. However, the *new* operator is not permitted. Note also that there may be cases where relationships exist among Token Type arguments. These are examples of internal token relationships discussed in 3.2. They are defined in the Token Type declaration itself as constraints in the same way that constraints were introduced in prior sections. This example prohibits going to a location one is presently at by posting a constraint in the body of the predicate declaration which imposes the relation that its arguments are not equal (!=). Finally, notice that the *Navigator* class extends a *Timeline*. Thus it inherits semantics of mutual exclusion described in the [EUROPA Overview](Planning-Approach).
 
 The NDDL listing in Figure 5 uses NDDL to construct a partial plan with:
 
@@ -398,11 +398,11 @@ The above will result in 3 objects named *b1*, *b2*, and *b3*. It will also resu
 
 
 
-Internally, EUROPA uses maximum flow and incremental maximum flow (the default) algorithms to compute resource envelopes.  These are documented in [here](http://ic.arc.nasa.gov/publications/pdf/2001-0308.pdf) ([Muscettola, 2001](Doc-References.md)) and [here](http://www-rcf.usc.edu/~skoenig/icaps/icaps04/icapspapers/ICAPS04MuscettolaN.pdf) ([Muscettola, 2004](Doc-References.md)).
+Internally, EUROPA uses maximum flow and incremental maximum flow (the default) algorithms to compute resource envelopes.  These are documented in [here](http://ic.arc.nasa.gov/publications/pdf/2001-0308.pdf) ([Muscettola, 2001](Doc-References)) and [here](http://www-rcf.usc.edu/~skoenig/icaps/icaps04/icapspapers/ICAPS04MuscettolaN.pdf) ([Muscettola, 2004](Doc-References)).
 
 # Rules
 
-This section describes the facilities in NDDL for describing internal and external relationships between tokens and between token variables. These relationships were described at a high-level in [Planning Approach](Planning-Approach.md).
+This section describes the facilities in NDDL for describing internal and external relationships between tokens and between token variables. These relationships were described at a high-level in [Planning Approach](Planning-Approach).
 
 ## Basic Rule Definition
 
@@ -577,7 +577,7 @@ The general form is:
 
 The set must be closed and its contents cannot be further restricted through plan refinement. This is a subtle but important prohibition. Since a rule statement within a single iteration might include allocation of a constraint or token, a restriction on the set over which the iteration applied would then imply that a constraint or token be removed. This is non-monotonic. Instead, a lock constraint is imposed when imposes a lock on the set over which the iteration occurs once it is fired.
 
-**Note**: If you are using europa's built-in solver, you will want the solver to ignore the variable used to denote the set, you can do that by adding a filter in the built-in solver's [configuration file](Planner-Cfg.md). For example:
+**Note**: If you are using europa's built-in solver, you will want the solver to ignore the variable used to denote the set, you can do that by adding a filter in the built-in solver's [configuration file](Planner-Cfg). For example:
 
     <UnboundVariableManager>
         ...

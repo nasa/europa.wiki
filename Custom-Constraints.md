@@ -2,7 +2,7 @@
 
 # Adding a Constraint to EUROPA
 
-A new project automatically includes its own module that is loaded into the EUROPA engine and stub C++ files to hold custom code (see [makeproject](Makeproject-Page.md)).  Therefore, extending EUROPA components simply requires C++ code be added to those existing files. Consider the Example project [here](http://code.google.com/p/europa-pso/source/browse/benchmarks/trunk/ExampleCustomConstraint), which can be downloaded with:
+A new project automatically includes its own module that is loaded into the EUROPA engine and stub C++ files to hold custom code (see [makeproject](Makeproject-Page)).  Therefore, extending EUROPA components simply requires C++ code be added to those existing files. Consider the Example project [here](http://code.google.com/p/europa-pso/source/browse/benchmarks/trunk/ExampleCustomConstraint), which can be downloaded with:
 
     svn co http://europa-pso.googlecode.com/svn/benchmarks/tags/EUROPA-2.2/ExampleCustomConstraint ExampleCustomConstraint
 

@@ -7,10 +7,10 @@
 EUROPA (Extensible Universal Remote Operations Planning Architecture) is a class library and tool set for building planners (and/or schedulers) within a Constraint-based Temporal Planning paradigm. Constraint-based Temporal Planning<sup>1</sup> (and Scheduling) is a paradigm of planning based on an explicit notion of time and a deep commitment to a constraint-based formulation of planning problems. 
 This paradigm has been successfully applied in a wide range of practical planning problems and has a legacy of success in NASA applications including :
 
-- Observation scheduling for the Hubble Telescope ([Muscettola 1998](Doc-References.md))
-- Autonomous control of DS-1 ([ref?](Doc-References.md))
-- Ground-based activity planning for MER ([Ai-Chang et al.](Doc-References.md))
-- Autonomous control of EO-1 ([Tran et al. 2004](Doc-References.md))
+- Observation scheduling for the Hubble Telescope ([Muscettola 1998](Doc-References))
+- Autonomous control of DS-1 ([ref?](Doc-References))
+- Ground-based activity planning for MER ([Ai-Chang et al.](Doc-References))
+- Autonomous control of EO-1 ([Tran et al. 2004](Doc-References))
 
 EUROPA is now at version 2 and is the successor of the original EUROPA which in turn was based upon HSTS ([Muscettola 1998](Doc-References)). EUROPA offers capabilities in 3 key areas of problem solving:
 

@@ -18,6 +18,6 @@ You can tell which parameters belong to which token by their entity keys.  Curre
 
 Note that x + 4 is the [ObjectTokenRelation](http://code.google.com/p/europa-pso/source/browse/PLASMA/trunk/src/PLASMA/PlanDatabase/base/ObjectTokenRelation.hh) constraint.
 
-First notes on [state resources](State-Resource-Notes.md).
+First notes on [state resources](State-Resource-Notes).
 
 Thoughts on [resource refactoring](MJIResourceRefactor).

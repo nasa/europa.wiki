@@ -30,7 +30,7 @@ For example,  Figure 2 depicts a fragment from the tire-world example. The fluen
 
 ## Token Relationships
 
-In EUROPA, *Tokens* take the place of actions and fluents in classical planning. A second departure from classical planning is the increased range of relationships which can be expressed in EUROPA. Classical planning is restricted to talk about preconditions and effects<sup>3</sup>. Since Tokens contain variables for temporal scope and since EUROPA is based on an underlying constraint-programming model, relationships between tokens are naturally expressed as simple arithmetic constraints over these *temporal variables*. Following Allen’s relations ([Allen, 1983](Doc-References.md)), Figure 3 illustrates the range of relationships which can be expressed between any token pair. In each case, a qualitative description is provided and the underlying semantics are indicated as constraints on token time-points.
+In EUROPA, *Tokens* take the place of actions and fluents in classical planning. A second departure from classical planning is the increased range of relationships which can be expressed in EUROPA. Classical planning is restricted to talk about preconditions and effects<sup>3</sup>. Since Tokens contain variables for temporal scope and since EUROPA is based on an underlying constraint-programming model, relationships between tokens are naturally expressed as simple arithmetic constraints over these *temporal variables*. Following Allen’s relations ([Allen, 1983](Doc-References)), Figure 3 illustrates the range of relationships which can be expressed between any token pair. In each case, a qualitative description is provided and the underlying semantics are indicated as constraints on token time-points.
 
 ![guide.f2b]
 (images/guide.f2b.gif)

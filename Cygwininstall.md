@@ -35,7 +35,7 @@ Also, add a JAVA_HOME in your environment the same way as for ANT_HOME.
 
 ### Source checkout
 
-Check the EUROPA source out as described [here](Building-Europa.md).
+Check the EUROPA source out as described [here](Building-Europa).
 
 
 A couple of other environmental constants you need to define:

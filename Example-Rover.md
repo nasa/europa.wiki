@@ -5,7 +5,7 @@
 
 This tutorial will step you through a simple EUROPA application to provide you with a solid understanding of the capabilities of EUROPA and how to approach modeling application domains. We begin by introducing the goal before stepping through the stages of creating a EUROPA application for it. 
 
-Note that this example has much in common with the nddl snippets used on the [NDDL Reference](NDDL-Reference.md) page.  EUROPA includes working code for this example in [this directory](http://code.google.com/p/europa-pso/source/browse/PLASMA/trunk/examples/Rover).
+Note that this example has much in common with the nddl snippets used on the [NDDL Reference](NDDL-Reference) page.  EUROPA includes working code for this example in [this directory](http://code.google.com/p/europa-pso/source/browse/PLASMA/trunk/examples/Rover).
 
 ## Overview of the Simple Planetary Rover Application
 
@@ -116,7 +116,7 @@ The *Path* class connects pairs of locations and its implementation follows a si
     }
 ### Defining Resources
 
-We next encode the *Battery* that will be used to power the rover. EUROPA provides a *Reservoir* class for modeling consumable resources like batteries and fuel cells that have a numeric capacity that is produced and consumed during a plan. The *Battery* class specializes the general *Reservoir* class. It takes three arguments: an initial capacity *ic*, a minimum charge level _ll_min_ and a maximum charge level _ll_max_. The *Battery* constructor delegates the creation of an instance to its parent or super class, the general *Reservoir* class.  The *profieType* string is used to indicate to the EUROPA solver what type of algorithms to use for calculating resource flaws and inconsistencies [more details](Europa-Resources.md).
+We next encode the *Battery* that will be used to power the rover. EUROPA provides a *Reservoir* class for modeling consumable resources like batteries and fuel cells that have a numeric capacity that is produced and consumed during a plan. The *Battery* class specializes the general *Reservoir* class. It takes three arguments: an initial capacity *ic*, a minimum charge level _ll_min_ and a maximum charge level _ll_max_. The *Battery* constructor delegates the creation of an instance to its parent or super class, the general *Reservoir* class.  The *profieType* string is used to indicate to the EUROPA solver what type of algorithms to use for calculating resource flaws and inconsistencies [more details](Europa-Resources).
 
     class Battery extends Reservoir 
     {
