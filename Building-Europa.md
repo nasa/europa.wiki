@@ -128,12 +128,6 @@ When you compile jam, you may have to move the 'jam0' executable to 'jam'. You m
 
     export PATH=$PATH:$ANT_HOME/bin:$HOME/dev/jam:$HOME/dev/swig-1.3.36
 
-To see if you have the necessary software requirements, run (note that you must be in the '$PLASMA_HOME/bin' directory):
-
-    % cd $PLASMA_HOME/bin
-    % checkreqs
-
-
 NOTE: if you use other shell such as tcsh, you will need to change the "export" command to the equivalent on that shell ("setenv" for csh/tcsh)
 
 
