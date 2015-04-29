@@ -467,7 +467,8 @@ In the above, *this* is used to refer to the master token context and can be use
 The supported binary temporal relations are :
 
   |**Relationship**|**Implied Constraints**|
-  |before|origin.end <= target.start|
+  | --------------- | ---------------------- |
+  | before | origin.end <= target.start |
   |after|target.end <= origin.start|
   |meets|origin.end == target.start|
   |met_by|origin.start == target.end|
