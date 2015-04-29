@@ -466,30 +466,30 @@ In the above, *this* is used to refer to the master token context and can be use
 
 The supported binary temporal relations are :
 
-  |**Relationship**|**Implied Constraints**|
-  | --------------- | ---------------------- |
-  | before | origin.end <= target.start |
-  |after|target.end <= origin.start|
-  |meets|origin.end == target.start|
-  |met_by|origin.start == target.end|
-  |equal or equals|origin.start == target.start && origin.end == target.end && origin.duration == target.duration|
-  |contains|origin.start <= target.start && target.end <= origin.end && origin.duration >= target.duration|
-  |contained_by|target.start <= origin.start && origin.end <= target.end && origin.duration <= target.duration|
-  |paralleled_by|target.start <= origin.start && target.end <= origin.end|
-  |parallels|origin.start <= target.start && origin.end <= target.end|
-  |starts|origin.start == target.start|
-  |ends|origin.end == target.end|
-  |ends_after|target.start <= origin.end|
-  |ends_before|origin.end <= target.start|
-  |ends_after_start|target.start <= origin.end|
-  |starts_before_end|origin.start <= target.end|
-  |starts_during|origin.start >= target.start && origin.start < target.end|
-  |contains_start|origin.start <= target.start && origin.end > target.start|
-  |ends_during|origin.end > target.start && origin.end <= target.end|
-  |contains_end|origin.start < target.end && origin.end >= target.end|
-  |starts_after|origin.start >= target.start|
-  |starts_before|origin.start <= target.start|
-  |any|None|
+| Relationship | Implied Constraints |
+| --------------- | ---------------------- |
+| before | origin.end <= target.start |
+|after|target.end <= origin.start|
+|meets|origin.end == target.start|
+|met_by|origin.start == target.end|
+|equal or equals|origin.start == target.start && origin.end == target.end && origin.duration == target.duration|
+|contains|origin.start <= target.start && target.end <= origin.end && origin.duration >= target.duration|
+|contained_by|target.start <= origin.start && origin.end <= target.end && origin.duration <= target.duration|
+|paralleled_by|target.start <= origin.start && target.end <= origin.end|
+|parallels|origin.start <= target.start && origin.end <= target.end|
+|starts|origin.start == target.start|
+|ends|origin.end == target.end|
+|ends_after|target.start <= origin.end|
+|ends_before|origin.end <= target.start|
+|ends_after_start|target.start <= origin.end|
+|starts_before_end|origin.start <= target.end|
+|starts_during|origin.start >= target.start && origin.start < target.end|
+|contains_start|origin.start <= target.start && origin.end > target.start|
+|ends_during|origin.end > target.start && origin.end <= target.end|
+|contains_end|origin.start < target.end && origin.end >= target.end|
+|starts_after|origin.start >= target.start|
+|starts_before|origin.start <= target.start|
+|any|None|
 
 Inside actions, a slave can be optionally annotated as being a_condition_ or *effect*, EUROPA doesn't enforce any semantics for those, but keeps the information around which can be exploited by a solver. EUROPA's built-in solver in fact takes advantage of those annotations when present to speed up search, in general most planning solvers will find that information useful, so it is a good practice to specify them when appropriate (for many scheduling or CSP problems the concepts of condition/effect may not apply and so the annotations will not be necessary).
 
