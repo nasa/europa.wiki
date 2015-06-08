@@ -1,9 +1,7 @@
-# Extending the built-in solver.
-
 # Extending the Built-In Solver
 
 A new project automatically includes its own module that is loaded into the EUROPA engine and stub C++ files to hold custom code (see makeproject). Therefore, extending EUROPA components simply requires C++ code be added to those existing files. 
-Consider the !ExampleCustomConstraint project [here](http://code.google.com/p/europa-pso/source/browse/benchmarks/trunk/ExampleCustomConstraint), which can be downloaded with:
+Consider the ExampleCustomConstraint project [here](http://code.google.com/p/europa-pso/source/browse/benchmarks/trunk/ExampleCustomConstraint), which can be downloaded with:
 
     svn co http://europa-pso.googlecode.com/svn/benchmarks/trunk/ExampleCustomConstraint ExampleCustomConstraint
 
@@ -15,7 +13,7 @@ any additional information contained in the planner configuration XML.
 
 In order to create a new flaw filter, you must subclass the
 [FlawFilter](http://code.google.com/p/europa-pso/source/browse/PLASMA/trunk/src/PLASMA/Solvers/base/FlawFilter.hh) class and
-override the `FlawFilter::test` function.  Because !FlawFilter
+override the `FlawFilter::test` function.  Because FlawFilter
 instances are created via a factory, the only argument your filter's
 constructor can take is a `const TiXmlElement&`, which will
 contain all of the available configuration information from the
@@ -113,7 +111,7 @@ Before it can be used in the [planner configuration file](Planner-Cfg), your fla
 
 ## Component Registration
 
-The configuration model outlined [here](Planner-Cfg.) requires registration of concrete factories to link logical component names with actual C++ classes. This should be done in the {{{initialize()}}} method in the application's module.  A macro is provided to make this quite straightforward. An example fragment of C++ code to register required components is provided below:
+The configuration model outlined [here](Planner-Cfg.) requires registration of concrete factories to link logical component names with actual C++ classes. This should be done in the `initialize()` method in the application's module.  A macro is provided to make this quite straightforward. An example fragment of C++ code to register required components is provided below:
 
     REGSITER_COMPONENT(VariableFlawManager, 
                        EUROPA::VariableFlawManager);
