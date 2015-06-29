@@ -1,7 +1,4 @@
-# Overview of built-in solver
-
-
-# EUROPA's Built-in Solver
+# Overview of EUROPA's Built-in Solver
 
 **NOTE**: This section is still work in progress, most of the content below is extracted from the Solver design docs and we're still in the process of transforming them into end user documentation. Having said that, this should give you an idea of how the solver works. We realize this is still somehow crude, but hope that this solver description, along with the [Built-in Solver Configuration](Planner-Cfg) section and the examples in the repository, will allow users, with some effort, to configure the solver for their own purposes.
 
@@ -20,9 +17,9 @@ For an overview of how to configure the built-in solver using XML, see [Built-in
 
 In our planning paradigm, a solver is a problem solving actor which operates to resolve flaws in a plan database. Informally, a flaw is an indication of a potential for inconsistency in a given partial plan. We distinguish 3 types of flaw, each with its own corresponding  procedure to resolve it:
 
-- **A Threat or Object Flaw**: arises when an ordering is required for tokens associated with an object. This occurs in objects such as *Timelines* to ensure that a mutual exclusion is enforced, and on metric resources to ensure that the resource level is within specified limits.
-- **An Open Condition or Token Flaw**: arises when a token is in the *Plan Database* but not yet in the *Plan*. Such a token is said to be *inactive*. Token Flaws are resolved through merging with an existing token already in the plan, through insertion as a new token in the plan, or through rejection, if permitted.
-- **An Unbound Variable, or Variable Flaw**: arises if there are variables of tokens already in the plan whose values have not been specified. Such a variable is said to be *unbound*. Variable Flaws are addressed by specifying a value for the domain.
+- A **Threat** or **Object Flaw** arises when an ordering is required for tokens associated with an object. This occurs in objects such as [*Timelines*](https://github.com/nasa/europa/blob/master/src/PLASMA/PlanDatabase/component/Timeline.hh) to ensure that a mutual exclusion is enforced, and on metric resources to ensure that the resource level is within specified limits.
+- An **Open Condition** or **Token Flaw** arises when a token is in the [*Plan Database*](https://github.com/nasa/europa/blob/master/src/PLASMA/PlanDatabase/base/PlanDatabase.hh) but not yet in the *Plan*. Such a token is said to be *inactive*. Token Flaws are resolved through merging with an existing token already in the plan, through insertion as a new token in the plan, or through rejection, if permitted.
+- An **Unbound Variable** or **Variable Flaw** arises if there are variables of tokens already in the plan whose values have not been specified. Such a variable is said to be *unbound*. Variable Flaws are addressed by specifying a value for the domain.
 
 Within the standard search procedure we distinguish 3 elements of search control which provide the tools for tuning and customization to particular applications and domains:
 
@@ -51,7 +48,7 @@ In general, there may be many sophisticated ways in which the scope of flaws for
 - Exclude all token flaws which can be rejected until there are no token flaws which cannot be rejected. This is a dynamic filter that should be re-evaluated as tokens change their state or are added to the plan database.
 - Exclude all start variables of all tokens of predicate *Bar* unless the start variable is a singleton or the level of the resource between the lower bound of the start variable, and a horizon *h* exceeds a given threshold. This is a dynamic filter.
 
-###  Observations 
+####  Observations 
 
 We consider that the requirements of scope specification can be considered in 2 parts:
 
@@ -68,7 +65,7 @@ There are many conceivable ways in which the next flaw to work on can be determi
 - Prefer Object Flaws with the least number of ordering choices.
 - Prefer token flaws most recently created. The rationale for this approach is to recognize that many goals in a plan may be quite independent of one another.
 
-###  Observations 
+####  Observations 
 
 One has to carefully consider the cost of computing sophisticated heuristics with their benefits. One should like to experiment with these matters as a planning problem is being tackled and the nature of the search is becoming apparent. Stronger heuristics may need to be introduced in a targetted fashion to address particularly troublesome aspects of the search. In contrast, cheap and naive methods may well suffice where choices seem to have little impact on the problem. Thus we have a few key points:
 
@@ -89,7 +86,7 @@ Once again there is quite a spectrum of complexity for resolving flaws. Here are
 - Prefer values on variables of tokens of predicate *Baz* which have the highest value for the function *func*.
 - Prefer resolving token flaws through merging over activation. This is based on the intuition that merging will produce a smaller plan.
 
-###  Observations 
+####  Observations 
 
 There is clearly a diversity of resolution schemes. Once again we see the need for a targetted approach allowing very specific and quite esoteric methods to be used and also for very straightforward methods to be used. The former are most likely relevant for key parts of the search, for whatever the purposes of the solver. We note the following additional points:
 
@@ -113,7 +110,7 @@ The latter, hybrid approach offers flexibility and extendibility since we can pl
 
 ### The Chronological Backtracking Planning Algorithm
 
-The structure of the planning algorithm provides us the template which we instantiate to provide a specific solver. The general planning algorithm is outlined below. Note that the algorithm takes as input an initial *Plan Database* containing a partial plan, and a set of *Flaw Managers*. A *Flaw Manager* will be responsible for obtaining the set of *Flaws* within some confined subset of overall *Flaws*. A *Flaw Manager* is further resposnible for formulating a [*Decision Point*](/nasa/europa/blob/master/src/PLASMA/Solvers/base/SolverDecisionPoint.cc) to address a *Flaw* under it's control. A *Decision Point* encapsulates the details of what operations on the partial plan can be taken and in what order they should be tried.
+The structure of the planning algorithm provides us the template which we instantiate to provide a specific solver. The general planning algorithm is outlined below. Note that the algorithm takes as input an initial [*Plan Database*](https://github.com/nasa/europa/blob/master/src/PLASMA/PlanDatabase/base/PlanDatabase.hh) containing a partial plan, and a set of *Flaw Managers*. A [*Flaw Manager*](https://github.com/nasa/europa/blob/master/src/PLASMA/Solvers/base/FlawManager.hh) will be responsible for obtaining the set of *Flaws* within some confined subset of overall *Flaws*. A *Flaw Manager* is further responsible for formulating a [*Decision Point*](https://github.com/nasa/europa/blob/master/src/PLASMA/Solvers/base/SolverDecisionPoint.cc) to address a *Flaw* under it's control. A *Decision Point* encapsulates the details of what operations on the partial plan can be taken and in what order they should be tried.
 
 ```cpp
 Result plan(PlanDatabase db, FlawManagers fms){
@@ -191,13 +188,13 @@ TODO:  FIGURE MISSING
 
 The above figure is a UML class diagram of main elements of the *Search Control Object Model*. The core collaboration is between the following elements:
 
-- **`Solver`**: provides the core algorithm and data structures to accomplish a chronological backtracking heuristic search. It deals in abstract constructs of *Flaw Managers* and *Decision Points*. These abstractions allow the planner to delegate responsibility for how to manage scope, flaw selection, and flaw resolution to components that may be plugged in. Thus we use the planner as an example of a *Template Pattern* for providing configurable search control.
-- **`FlawManager`**: provides for the flaw selection from a given subset of flaws defined to be in scope. It uses a pair of *Flaw Filters* to manage static and dynamic scoping rules. The system shall ensure that Flaw Managers manage disjoint sets of *Flaws*.
-- **`FlawFilter`**: the only responsibility of this class is to answer the question: is a given flaw in scope? In contrast to previous designs, this class *does not* maintain the set of all flaws. This prevented combining a flaw selection heuristic with a test for scope. Such a combination may exploit opportunities for early termination when a flaw of highest priority (such as a unit decision) is found. Experience shows that such flaws are common. Each `FlawManager` is constructed with a `StaticFilter` and a `DynamicFilter`.
-- **`StaticFilter`**: separates out scoping criteria that always return the same answer for any candidate flaw.
-- **`DynamicFilter`**: may be re-evaluated a number of times before a candidate flaw actually comes into scope. For example, we may wish to filter a guard variable until it becomes a singleton. A `DynamicFilter` should have the property that once it permits a flaw to be in scope, it will remain in scope for all subsequent restrictions of the partial plan until it is resolved. Such an assumption, which seems quite reasonable in practice, permits internal caching which will be advantageous. In addition, the `DynamicFilter` enforces a given horizon as a built in behavior. Finally, the `DynamicFilter` uses a set of `FilterConditions` to allow flexible customization through *plug-ins*
-- **`FilterCondition`**: implements a specific test for a candidate flaw. A candidate flaw must pass all *relevant* filter conditions to be included in the scope.
-- **`DecisionPoint`**: provides the means to formulate the set of choices and visit those choices in a priority order. The interface allows us to encapsulate all the details of how to store candidate choices, how to order them, and how to track what has been tried already. Note that there is an opportnity for close collaboration between a particular `FlawManager` and a particular `DecisionPoint` since the details of allocation are encapsualted within implementation components rather than at the core interface level. This removes a potential performance problem. For example, in order to decide which Object Flaw to work on, the `ObjectFlawManager` will likely be determining the set of possible ordering choices for a given token. Computing this set can be expensive, and so it makes sense to permit the information to be directly exploted by an `ObjectDecisionPoint`. With this approach, these trade-offs can be freely explored based on performance profiling and optimized as needed.
+- [**`Solver`**](https://github.com/nasa/europa/blob/master/src/PLASMA/Solvers/base/Solver.hh): provides the core algorithm and data structures to accomplish a chronological backtracking heuristic search. It deals in abstract constructs of *Flaw Managers* and *Decision Points*. These abstractions allow the planner to delegate responsibility for how to manage scope, flaw selection, and flaw resolution to components that may be plugged in. Thus we use the planner as an example of a *Template Pattern* for providing configurable search control.
+- [**`FlawManager`**](https://github.com/nasa/europa/blob/master/src/PLASMA/Solvers/base/FlawManager.hh): provides for the flaw selection from a given subset of flaws defined to be in scope. It uses a pair of *Flaw Filters* to manage static and dynamic scoping rules. The system shall ensure that Flaw Managers manage disjoint sets of *Flaws*.
+- [**`FlawFilter`**](https://github.com/nasa/europa/blob/master/src/PLASMA/Solvers/base/FlawFilter.hh): the only responsibility of this class is to answer the question: is a given flaw in scope? In contrast to previous designs, this class *does not* maintain the set of all flaws. This prevented combining a flaw selection heuristic with a test for scope. Such a combination may exploit opportunities for early termination when a flaw of highest priority (such as a unit decision) is found. Experience shows that such flaws are common. Each `FlawManager` is constructed with a `StaticFilter` and a `DynamicFilter`.
+- **Static Filter**: separates out scoping criteria that always return the same answer for any candidate flaw.
+- **Dynamic Filter**: may be re-evaluated a number of times before a candidate flaw actually comes into scope. For example, we may wish to filter a guard variable until it becomes a singleton. A *Dynamic Filter* should have the property that once it permits a flaw to be in scope, it will remain in scope for all subsequent restrictions of the partial plan until it is resolved. Such an assumption, which seems quite reasonable in practice, permits internal caching which will be advantageous. In addition, the *Dynamic Filter* enforces a given horizon as a built in behavior. Finally, the *Dynamic Filter* uses a set of *Filter Conditions* to allow flexible customization through *plug-ins*
+- **Filter Condition**: implements a specific test for a candidate flaw. A candidate flaw must pass all *relevant* filter conditions to be included in the scope.
+- [**`DecisionPoint`**](https://github.com/nasa/europa/blob/master/src/PLASMA/Solvers/base/SolverDecisionPoint.hh): provides the means to formulate the set of choices and visit those choices in a priority order. The interface allows us to encapsulate all the details of how to store candidate choices, how to order them, and how to track what has been tried already. Note that there is an opportnity for close collaboration between a particular `FlawManager` and a particular `DecisionPoint` since the details of allocation are encapsualted within implementation components rather than at the core interface level. This removes a potential performance problem. For example, in order to decide which Object Flaw to work on, the `ObjectFlawManager` will likely be determining the set of possible ordering choices for a given token. Computing this set can be expensive, and so it makes sense to permit the information to be directly exploted by an `ObjectDecisionPoint`. With this approach, these trade-offs can be freely explored based on performance profiling and optimized as needed.
 
 Strictly speaking, subclasses of `DecisionPoint` and `FlawManager` are not part of the core object model. This is because an implementation could be provided which did not use them, but rather preferred for example to have a single `FlawManager` and a totally different rationale for specializing `DecisionPoint`. However, there is a strong motive for separating out management of token, object and variable flaws, since the events that need to be tracked and the logic for tracking them is quite different for each such case. Similarly, the structure of decisions for object, token and variable flaws is very different. Therefore, we will develop our component structure using this further separation of concerns according to flaw type.
 
@@ -205,10 +202,10 @@ Strictly speaking, subclasses of `DecisionPoint` and `FlawManager` are not part 
 
 The previous section outlined the *Search Control Object Model*. We can customize any given planner by plugging in specializations of:
 
-- `FlawManager` or its descendants.
-- `FlawFilter` or its descendants.
+- [`FlawManager`](https://github.com/nasa/europa/blob/master/src/PLASMA/Solvers/base/FlawManager.hh) or its descendants.
+- [`FlawFilter`](https://github.com/nasa/europa/blob/master/src/PLASMA/Solvers/base/FlawFilter.hh) or its descendants.
 - `FilterCondition` or its descendants.
-- `DecisionPoint` or its descendants.
+- [`DecisionPoint`](https://github.com/nasa/europa/blob/master/src/PLASMA/Solvers/base/SolverDecisionPoint.hh) or its descendants.
 
 We can also customize a given planner by allowing for different data to be used to configure a given component. For example, a `StaticFilter` is not likely to be subclassed unless a new expression capability is to be added which cannot be added to the base class (for whatever reasons). Therefore, we would wish to customize a static filter component through the set of expressions we want to use to match flaws to be excluded from the planner's scope. A `StaticFilter` might be thought of as a *heavy component* since it is heavily data driven to specialize its behavior, rather than subclassed. In contrast, we can imagine creating an extension to a `VariableDecisionPoint` to achieve a Min order vs. a Max order. Such an extension would have no configuration data to customize it further, and might be consdidered a *light component* since it provides no data driven range of behaviors. To illustrate this further, the design described here could be evolved to be based on only a few components and an elaborate scripting language passed in to configure its behavior. The reason we desire this range is to support an evolution of the implementation as we are able to develop more sophisticated components to provide a more coherent and usable system to end-users. This will limit possibilities of users blocking on a centralized implementation as they can freely plug-in relatively small specializations at the fringes of the design. To accomplish this, we require a component configuration framework that can link planning entities to concrete component implementations, and pass in data to those implementations as needed. The scheme for doing this relies on an *Abstract Factory* design pattern an is illustrated in the following figure.
 
@@ -251,7 +248,7 @@ Here are some sample expressions using this scheme:
 
 #### Evolution and Intergration
 
-Most of the component framework presented can be used independently of the matching engine, which is used by the `FlawManager` and `FlawFilter` classes. We would be starting out with a very simple matching engine as noted. However, we can easily pre-process more simplistic expressions into the new sytax. For example, `*.Drive.speed` becomes `Variables(predicate == `'Drive' AND name=='speed')`. In the interim, we can create components for dynamic filtering and static filtering on an as needed basis that implement specific restrictions not available with the base expression capabilities. For example, the following might be used to filter out all variable binding decisions on drive tokens which may still be rejected.
+Most of the component framework presented can be used independently of the matching engine, which is used by the [`FlawManager`](https://github.com/nasa/europa/blob/master/src/PLASMA/Solvers/base/FlawManager.hh) and [`FlawFilter`](https://github.com/nasa/europa/blob/master/src/PLASMA/Solvers/base/FlawFilter.hh) classes. We would be starting out with a very simple matching engine as noted. However, we can easily pre-process more simplistic expressions into the new sytax. For example, `*.Drive.speed` becomes `Variables(predicate == `'Drive' AND name=='speed')`. In the interim, we can create components for dynamic filtering and static filtering on an as needed basis that implement specific restrictions not available with the base expression capabilities. For example, the following might be used to filter out all variable binding decisions on drive tokens which may still be rejected.
 
 ```xml
 <dynamic-filter scope=_Rover.Drive.*_ component=_PQLExpression_>
