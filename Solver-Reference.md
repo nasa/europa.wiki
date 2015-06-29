@@ -115,66 +115,70 @@ The latter, hybrid approach offers flexibility and extendibility since we can pl
 
 The structure of the planning algorithm provides us the template which we instantiate to provide a specific solver. The general planning algorithm is outlined below. Note that the algorithm takes as input an initial *Plan Database* containing a partial plan, and a set of *Flaw Managers*. A *Flaw Manager* will be responsible for obtaining the set of *Flaws* within some confined subset of overall *Flaws*. A *Flaw Manager* is further resposnible for formulating a *!DecisionPoint* to address a *Flaw* under it's control. A *!DecisionPoint* encapsulates the details of what operations on the partial plan can be taken and in what order they should be tried.
 
-    Result plan(PlanDatabase db, FlawManagers fms){
+```cpp
+Result plan(PlanDatabase db, FlawManagers fms){
+  if(!checkConsistency(db))
+    return INITIALLY_INCONSISTENT;
+
+  // Initialize the stack for closed decisions
+  Stack s = {};
+
+  // Allocate the next decision point, if
+  // there is one. Incorporates the services of
+  // Scope Management and Flaw Selection
+  DecisionPoint dp = 
+   selectDecisionPoint(db, fms);
+
+  while(dp != NULL){
+    // Exhaustively try current decision point.
+    // Incorportaes the services of Flaw Resolution
+    while(dp.hasNext()){
+      dp.tryNext();
       if(!checkConsistency(db))
-        return INITIALLY_INCONSISTENT;
-    
-      // Initialize the stack for closed decisions
-      Stack s = {};
-    
-      // Allocate the next decision point, if
-      // there is one. Incorporates the services of
-      // Scope Management and Flaw Selection
-      DecisionPoint dp = 
-       selectDecisionPoint(db, fms);
-    
-      while(dp != NULL){
-        // Exhaustively try current decision point.
-        // Incorportaes the services of Flaw Resolution
-        while(dp.hasNext()){
-          dp.tryNext();
-          if(!checkConsistency(db))
-            dp.undo();
-        }
-    
-        // If not consistent, have to undo last
-        // closed decision
-        if(!checkConsistency(db)){ // Exhausted choices
-          if(s.isEmpty())
-            return SEARCH_EXHAUSTED;
-          else {
-            dp = s.pop();
-            dp.undo();
-          }
-        }
-        else {
-          s.push(dp);
-          dp = selectDecisionPoint(db, fm);
-        }
-      }
-    
-      return PLAN_FOUND;
+        dp.undo();
     }
+
+    // If not consistent, have to undo last
+    // closed decision
+    if(!checkConsistency(db)){ // Exhausted choices
+      if(s.isEmpty())
+        return SEARCH_EXHAUSTED;
+      else {
+        dp = s.pop();
+        dp.undo();
+      }
+    }
+    else {
+      s.push(dp);
+      dp = selectDecisionPoint(db, fm);
+    }
+  }
+
+  return PLAN_FOUND;
+}
+```
+
 The function *!selectNextDecisionPoint* is listed below. It takes a *Plan Database* and a sequence of *Flaw Managers*. Note that the algorithm evaluates all *Flaw Managers* in order until it finds a *Decision Point* with the best heuristic score (i.e. lowest priority value). A *threshold* is used to permit a cut-off as soon as a decision point is discovered which we know to be a best choice. This value is 1, recognizing that as soon as a unit decision is discovered, or a point of no choices available, we can exit immediately. The ordering of flaw managers is important in that it defines the ordering if all other things are equal.
 
-    DecisionPoint selectDecisionPoint(
-                          PlanDatabase db, 
-                          FlawManagers fms){
-      unsigned int priority = WORST_PRIORITY;
-      FlawManager fm = getNextFlawManager(db, fms);
-      DecisionPoint bestDecision = NULL;
-    
-      while(priority > BEST_PRIORITY && fm != NULL){
-        DecisionPoint candidate = 
-         fm.getNextDecisionPoint(db, priority);
-    
-        if(candidate == NULL)
-          fm = getNextFlawManager(db, fms);
-        else
-          bestDecision = candidate;
-      }
-      return bestDecision;
-    }
+```cpp
+DecisionPoint selectDecisionPoint(PlanDatabase db, FlawManagers fms){
+  unsigned int priority = WORST_PRIORITY;
+  FlawManager fm = getNextFlawManager(db, fms);
+  DecisionPoint bestDecision = NULL;
+
+  while(priority > BEST_PRIORITY && fm != NULL){
+    DecisionPoint candidate = 
+     fm.getNextDecisionPoint(db, priority);
+
+    if(candidate == NULL)
+      fm = getNextFlawManager(db, fms);
+    else
+      bestDecision = candidate;
+  }
+  return bestDecision;
+}
+```
+
 In summary, observe the following points of flexibility for controlling search according to the above scheme:
 
 - A sequence of *Flaw Managers* can be passed to the planning algorithm to configure its scope. These components will be visited in the order defined in the sequence on input.
@@ -249,11 +253,12 @@ Here are some sample expressions using this scheme:
 
 Most of the component framework presented can be used independently of the matching engine, which is used by the *!FlawManager* and *!FlawFilter* classes. We would be starting out with a very simple matching engine as noted. However, we can easily pre-process more simplistic expressions into the new sytax. For example, {{{*.Drive.speed}}}} becomes {{{Variables(predicate == `'Drive' AND name=='speed}}}. In the interim, we can create components for dynamic filtering and static filtering on an as needed basis that implement specific restrictions not available with the base expression capabilities. For example, the following might be used to filter out all variable binding decisions on drive tokens which may still be rejected._
 
-      <dynamic-filter scope=_Rover.Drive.*_ 
-                      component=_PQLExpression_>
-        <intersects variable=_state_ 
-                    value=_{'Rejected'}_/>
-      </dynamic-filter>
+```xml
+<dynamic-filter scope=_Rover.Drive.*_ component=_PQLExpression_>
+    <intersects variable=_state_ value=_{'Rejected'}_/>
+</dynamic-filter>
+```
+
 In the above example, we assume the existence of a standard component for evaluating expressions of a plan query language.
 
 ## Notes on Object Flaws
