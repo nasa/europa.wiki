@@ -60,6 +60,8 @@ For example, consider the tire-world domain. The tire was located in the trunk w
 
 http://europa-pso.googlecode.com/svn/wiki/images/guide.f3.gif
 
+![Figure 1:  A Timeline for a Tire](http://europa-pso.googlecode.com/svn/wiki/images/guide.f3.gif)
+
 **Figure 1**:  A Timeline for a Tire
 
 Figure 1 illustrates how a *Timeline* can be used to describe the whereabouts of a tire. The tire is an object in the tire-world represented as a timeline. It has predicates associated with it which can describe its states and actions over time. The predicate names need not contain the *tire* prefix; this is now implicit since the tokens are *assigned* to a specific tire instance (i.e. an instance of a *Timeline*).   While *Timelines* are a useful element of the EUROPA planning paradigm, they are not essential. A more general notion of a system *Object* can be used which does not impose restrictions of mutual-exclusion or non-zero duration. This can be important in supporting *partial-order* planning.
