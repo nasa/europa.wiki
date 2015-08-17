@@ -92,7 +92,7 @@ Copy includes and libraries from this new PThreads installation into */usr/inclu
 
 ### = CPPUnit =
 
-MinGW note: You may see errors about 'multiple target patterns' if you run the make process from the command line as listed below.  This is caused by the path "c:..." in the .deps files.  To fix this, consider running the makeCppUnit.mingw from the [ThirdParty library](http://code.google.com/p/europa-pso/source/browse/#svn/ThirdParty/trunk).
+MinGW note: You may see errors about 'multiple target patterns' if you run the make process from the command line as listed below.  This is caused by the path "c:..." in the .deps files.  To fix this, consider running the makeCppUnit.mingw from the [~~ThirdParty library~~](http://code.google.com/p/europa-pso/source/browse/#svn/ThirdParty/trunk).
 
 The cppunit installed above for cygwin clashes with the MinGW setup.  You will need to download, compile, and install cppunit by hand from [Sourceforge](http://apps.sourceforge.net/mediawiki/cppunit/index.php?title=Main_Page); the these instructions used cppunit-1.12.1.
       % tar zxvf cppunit.distro.tar.gz

@@ -2,7 +2,7 @@
 
 # Architecture Overview
 
-Here is a brief presentation given in Feb-2008 at NASA Ames : [EUROPA ASR Talk](http://europa-pso.googlecode.com/svn/wiki/documents/Europa-ASR-Talk.ppt)
+Here is a brief presentation given in Feb-2008 at NASA Ames : [EUROPA ASR Talk](documents/Europa-ASR-Talk.ppt)
 
 The modules of EUROPA and their interdependencies are set out in Figure 1. EUROPA is a highly modular architecture and modules can be developed, tested and applied quite independently.
 
