@@ -10,7 +10,7 @@ This page describes the Visual Studio Environment
 Many problems with building are caused by the wrong configuration and platform.  Currently, only the Debug|Win32 configuration is supported (we will add more as time allows).  Your set up should look like this:
 
 ![picking the right configuration]
-(images/pick-the-right-configuration.png
+(images/pick-the-right-configuration.png)
 
 
 After you open the Europa.sln file you will see a solution explorer that looks like:

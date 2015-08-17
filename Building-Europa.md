@@ -32,12 +32,12 @@ The following software is also required, but is likely already installed on your
 
 This section describes how you can install the supported versions of Log4cxx and CPPUnit.  Using the ThirdParty repository from Europa is optional if you already have these packages installed.  
 
-## Check out the ThirdParty code
+## ~~Check out the ThirdParty code
 
 EUROPA's ThirdParty source code is kept on a  [subversion](http://subversion.tigris.org/) code repository.
     svn co http://europa-pso.googlecode.com/svn/ThirdParty/trunk plasma.ThirdParty
 
-In the instructions below, if you want to install any of the 3rd party packages in a custom location, specify the **--prefix=location** option to configure.
+In the instructions below, if you want to install any of the 3rd party packages in a custom location, specify the **--prefix=location** option to configure.~~
 
 ## Install ANTLR-C
 
@@ -91,27 +91,25 @@ EUROPA's source code is kept on a  [subversion](http://subversion.tigris.org/) c
 
 To get an officially released version of EUROPA, run:
 
-    svn co http://europa-pso.googlecode.com/svn/PLASMA/tags/<release_tag> PLASMA
+    ~~svn co http://europa-pso.googlecode.com/svn/PLASMA/tags/<release_tag> PLASMA~~
 Tags for official EUROPA releases :
 
 |**Tag**|**Date**|
 |-------|--------|
-|[Europa-2.6](http://europa-pso.googlecode.com/svn/PLASMA/tags/EUROPA-2.6)|2011/12/28|
-|[Europa-2.5](http://europa-pso.googlecode.com/svn/PLASMA/tags/EUROPA-2.5)|2010/12/17|
-|[Europa-2.4](http://europa-pso.googlecode.com/svn/PLASMA/tags/EUROPA-2.4)|2010/02/05|
-|[Europa-2.3](http://babelfish.arc.nasa.gov/trac/europa/milestone/EUROPA%202.2)|2009/10/06|
-|[Europa-2.2](http://babelfish.arc.nasa.gov/trac/europa/milestone/EUROPA%202.2)|2009/06/10|
-|[Europa-2.1.2](http://babelfish.arc.nasa.gov/trac/europa/milestone/EUROPA%202.1.2)|2008/08/12|
-|[Europa-2.1.1](http://babelfish.arc.nasa.gov/trac/europa/milestone/EUROPA%202.1.1)|2008/01/11|
-|[Europa-2.1.0](http://babelfish.arc.nasa.gov/trac/europa/milestone/EUROPA%202.1.0)|2007/11/05|
+|[Europa-2.6](https://github.com/nasa/europa/tree/Releases/EUROPA-2.6)|2011/12/28|
+|[Europa-2.5](https://github.com/nasa/europa/tree/Releases/EUROPA-2.5)|2010/12/17|
+|[Europa-2.4](https://github.com/nasa/europa/tree/Releases/EUROPA-2.4)|2010/02/05|
+|[Europa-2.3](https://github.com/nasa/europa/tree/Releases/EUROPA-2.2)|2009/10/06|
+|[Europa-2.2](https://github.com/nasa/europa/tree/Releases/EUROPA-2.2)|2009/06/10|
+|[Europa-2.1.2](https://github.com/nasa/europa/tree/Releases/EUROPA-2.1.2)|2008/08/12|
+|[Europa-2.1.1](https://github.com/nasa/europa/tree/Releases/EUROPA-2.1.1)|2008/01/11|
+|[Europa-2.1.0](https://github.com/nasa/europa/tree/Releases/EUROPA-2.1.0)|2007/11/05|
 
 ### The Bleeding Edge
 
 To get the most recent version of the code, run :
 
-    svn co http://europa-pso.googlecode.com/svn/PLASMA/trunk PLASMA
-
-**Note** : If you are authorized to commit to the EUROPA repository, you must check out your code using https instead of http or you will not be able to commit.  You'll be asked for you googlecode credentials before the checkout operation can proceed.  If you don't happen to know your password (which is automatically generated and different from your gmail password), you can sign into your gmail account and visit http://code.google.com/hosting, then select your profile and click the settings tab.
+    git clone https://github.com/nasa/europa
 
 ## Configure your environment
 
@@ -133,7 +131,7 @@ NOTE: if you use other shell such as tcsh, you will need to change the "export" 
 
 ## Configuring a Windows Environment
 
-  Visual Studio users, please see [Windows Build](http://code.google.com/p/europa-pso/wiki/VisualStudioWindows) for more information.
+  Visual Studio users, please see [Windows Build](Visual-Studio-Windows) for more information.
 
 ## Build a EUROPA distribution
 
@@ -141,9 +139,9 @@ To build EUROPA, simply run (Note that this will take a while since it'll build 
 
     % cd $PLASMA_HOME
     % ant release-dist
-the EUROPA distribution will be available at $PLASMA_HOME/dist/europa-*version*-*platform*.zip, you can then take the distribution and [[Europa Installation|install it]]
+the EUROPA distribution will be available at $PLASMA_HOME/dist/europa-*version*-*platform*.zip, you can then take the distribution and [install it](Europa-Installation)
 
-If desired, Doxygen API documentation can be run by following the directions [here](http://code.google.com/p/europa-pso/source/browse/PLASMA/trunk/documentation/README).
+If desired, Doxygen API documentation can be run by following the directions in the README.
 
 # Advanced Build Configuration
 
@@ -182,7 +180,7 @@ line using -D or in a special properties file in $HOME/.ant.plasma.properties:
 ## Build Options
 
 EUROPA can be built using a few variations. The variations and parameters of the build can be configured through
-parameters to ant or jam. The valid variants are (see [here](http://code.google.com/p/europa-pso/source/browse/PLASMA/trunk/src/PLASMA/VariantRules) for implementation details):
+parameters to ant or jam. The valid variants are (see [here](nasa/europa/src/PLASMA/VariantRules) for implementation details):
 
 - DEV - unoptimized, unprofiled, all error detection on.   The default option, but not necessarily the best.
 - OPTIMIZED - optimized, unprofiled.  Error detection is reduced to improve runtime performance; compile times are somewhat slower.
