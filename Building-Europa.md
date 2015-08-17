@@ -140,7 +140,7 @@ To build EUROPA, simply run (Note that this will take a while since it'll build 
     % ant release-dist
 the EUROPA distribution will be available at $PLASMA_HOME/dist/europa-*version*-*platform*.zip, you can then take the distribution and [install it](Europa-Installation)
 
-If desired, Doxygen API documentation can be run by following the directions in the [README](https://github.com/nasa/europa/documentation/README).
+If desired, Doxygen API documentation can be run by following the directions in the [README](https://github.com/nasa/europa/blob/master/documentation/README).
 
 # Advanced Build Configuration
 
