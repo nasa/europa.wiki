@@ -1,8 +1,8 @@
 # Building  EUROPA
 
-<wiki:comment>
-[EUROPA,pullout)]]([PageOutline(1-3,Building)
-</wiki:comment>
+<!-- <wiki:comment> -->
+<!-- [EUROPA,pullout)]]([PageOutline(1-3,Building) -->
+<!-- </wiki:comment> -->
 
 # Software Requirements
 
@@ -32,12 +32,12 @@ The following software is also required, but is likely already installed on your
 
 This section describes how you can install the supported versions of Log4cxx and CPPUnit.  Using the ThirdParty repository from Europa is optional if you already have these packages installed.  
 
-## ~~Check out the ThirdParty code
+## ~~Check out the ThirdParty code!!
 
-EUROPA's ThirdParty source code is kept on a  [subversion](http://subversion.tigris.org/) code repository.
-    svn co http://europa-pso.googlecode.com/svn/ThirdParty/trunk plasma.ThirdParty
+~~EUROPA's ThirdParty source code is kept on a  [subversion](http://subversion.tigris.org/) code repository.~~
+    ~~svn co http://europa-pso.googlecode.com/svn/ThirdParty/trunk plasma.ThirdParty~~
 
-In the instructions below, if you want to install any of the 3rd party packages in a custom location, specify the **--prefix=location** option to configure.~~
+~~In the instructions below, if you want to install any of the 3rd party packages in a custom location, specify the **--prefix=location** option to configure.~~
 
 ## Install ANTLR-C
 
@@ -85,13 +85,12 @@ NOTE: if you encounter the error "configure: error: expected an absolute directo
 
 ## Check out the source code
 
-EUROPA's source code is kept on a  [subversion](http://subversion.tigris.org/) code repository.
+	git clone https://github.com/nasa/europa
 
 ### Official Releases
 
-To get an officially released version of EUROPA, run:
+~~To get an officially released version of EUROPA, run:~~
 
-    ~~svn co http://europa-pso.googlecode.com/svn/PLASMA/tags/<release_tag> PLASMA~~
 Tags for official EUROPA releases :
 
 |**Tag**|**Date**|
@@ -141,7 +140,7 @@ To build EUROPA, simply run (Note that this will take a while since it'll build 
     % ant release-dist
 the EUROPA distribution will be available at $PLASMA_HOME/dist/europa-*version*-*platform*.zip, you can then take the distribution and [install it](Europa-Installation)
 
-If desired, Doxygen API documentation can be run by following the directions in the README.
+If desired, Doxygen API documentation can be run by following the directions in the [README](nasa/europa/README).
 
 # Advanced Build Configuration
 
@@ -273,3 +272,4 @@ To build a debug version with static libraries and ANTLR3 installed in /sw
 {{{
 % cd $PLASMA_HOME
 % ant -Djam.variant=DEV -Djam.libraries=STATIC -Dantlr.include=/sw/include -Dantlr.lib=/sw/lib
+}}}
