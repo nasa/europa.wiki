@@ -111,21 +111,21 @@ Before it can be used in the [planner configuration file](Planner-Cfg), your fla
 
 ## Component Registration
 
-The configuration model outlined [here](Planner-Cfg.) requires registration of concrete factories to link logical component names with actual C++ classes. This should be done in the `initialize()` method in the application's module.  A macro is provided to make this quite straightforward. An example fragment of C++ code to register required components is provided below:
+The configuration model outlined [here](Planner-Cfg) requires registration of concrete factories to link logical component names with actual C++ classes. This should be done in the `initialize()` method in the application's module.  A macro is provided to make this quite straightforward. An example fragment of C++ code to register required components is provided below:
 
-    REGSITER_COMPONENT(VariableFlawManager, 
+    REGISTER_COMPONENT_FACTORY(VariableFlawManager, 
                        EUROPA::VariableFlawManager);
-    REGSITER_COMPONENT(StaticFilter, 
+    REGISTER_COMPONENT_FACTORY(StaticFilter, 
                        EUROPA::EUROPA::StaticFilter);
-    REGSITER_COMPONENT(DynamicFilter, 
+    REGISTER_COMPONENT_FACTORY(DynamicFilter, 
                        EUROPA::DynamicFilter);
-    REGSITER_COMPONENT(InfiniteOrDynamic, 
+    REGISTER_COMPONENT_FACTORY(InfiniteOrDynamic, 
                        EUROPA::InfiniteOrDynamicFilterCondition);
-    REGSITER_COMPONENT(MinValue, 
+    REGISTER_COMPONENT_FACTORY(MinValue, 
                        EUROPA::MinValueHeuristic);
-    REGSITER_COMPONENT(MaxValue, 
+    REGISTER_COMPONENT_FACTORY(MaxValue, 
                        EUROPA::MaxValueHeuristic);
-    REGSITER_COMPONENT(RandomValue, 
+    REGISTER_COMPONENT_FACTORY(RandomValue, 
                        EUROPA::MonteCarloSelector);
 
 TODO:  Point to a specific example where we do this.
