@@ -34,12 +34,12 @@ EUROPA has been used for a variety of missions, mission-oriented research, and d
 - [STAR](http://ic.arc.nasa.gov/tech/groups/index.php?gid=56&ta=3) Advanced Spaceflight Training Systems Development
 - [SACE](http://ase.arc.nasa.gov/news/story.php?id=478) Support for operation of the International Space Station's solar arrays
 - [Bedrest](http://www.bedreststudy.com) study at Johnson Space Center
-- [Mars '09? - MSL](http://mars.jpl.nasa.gov/msl/) : Support for planning and scheduling  for Mars Science Laboratory Science Operations
+- [Mars '09? - MSL](http://mars.jpl.nasa.gov/msl/) : Support for planning and scheduling for Mars Science Laboratory Science Operations
 - [Crew Planning](http://www.nasa.gov/missions/shuttle/f_schedule.html) Research project on Planning and Scheduling for space missions
 - [T-REX](http://code.google.com/p/trex-autonomy) A model based executive that integrates planning and execution for autonomous mobile robots and things that seem just like them. TREX has been deployed at sea on AUVs and on land for mobile manipulation.
 - MER Tactical Activity Planning. EUROPA is the core planning technology behind MAPGEN, a decision support tool for generating detailed activity plans on a daily basis for the MER robotic mission to Mars.
 - Mars ‘03: MER -Mars Exploration Rover Science Operations
-- On-board Planning and Plan Execution. EUROPA was the core planning technolgy for deliberative and reactive planning on-board a variety of mobile robots. It has been fielded in the Atacama Desert and was the cornerstone of a 2005 milestone of human-robotic collaboration for the Collaborative Decision Systems program.
+- On-board Planning and Plan Execution. EUROPA was the core planning technology for deliberative and reactive planning on-board a variety of mobile robots. It has been fielded in the Atacama Desert and was the cornerstone of a 2005 milestone of human-robotic collaboration for the Collaborative Decision Systems program.
 - Mission Simulation. EUROPA was used to simulate a prospective robotic mission (LORAX) to the Antarctic for the purposes of system design evaluation.
 - Intelligent Distributed Execution Architecture (IDEA-EUROPA, EUROPA 2)
 - Earth-observing satellite scheduling project (EOS-EUROPA, EUROPA 2)
@@ -56,9 +56,9 @@ EUROPA has been used for a variety of missions, mission-oriented research, and d
 EUROPA is the result of many years of research, development and deployment of constraint-based planning technology. 
 
 - The precursor to EUROPA was HSTS, designed and developed by Nicola Muscettola. HSTS set out the initial domain description language and essentials of the planning paradigm that became the starting point for EUROPA
-- [Ari Jonsson](http://www.ru.is/ari) led the implemenation of the first version of EUROPA. Ari's team included [Jeremy Frank](http://ti.arc.nasa.gov/profile/frank/), Paul Morris and Will Edgington, who all made valuable contributions.
-- Conor McGann led the implementation of EUROPA 2, which is a further evolution of this line of work, targeted mainly at making the technology easier to use, more efficient, easier to integrate and easier to extend. EUROPA 2's main contributors were Andrew Bachmann, Tania Bedrax-Weiss,  Matthew Boyce, Patrick Daley, Will Edgington, Jeremy Frank, Michael Iatauro, Peter Jarvis, Ari Jonsson, Paul Morris, Sailesh Ramakrishnan and Will Taylor.
-- [Javier Barreiro](http://ti.arc.nasa.gov/profile/javier/) took over as the EUROPA team lead in the Fall of 2006 and has been working on it since then, improving EUROPA's technology and packaging. Javier's main in collaborators at NASA Ames are Michael Iatauro, Matthew Boyce,  [Tristan Smith](http://ti.arc.nasa.gov/profile/tsmith/) and [David Smith](http://ti.arc.nasa.gov/profile/de2smith/).
+- [Ari Jonsson](http://www.ru.is/ari) led the implementation of the first version of EUROPA. Ari's team included [Jeremy Frank](http://ti.arc.nasa.gov/profile/frank/), Paul Morris and Will Edgington, who all made valuable contributions.
+- Conor McGann led the implementation of EUROPA 2, which is a further evolution of this line of work, targeted mainly at making the technology easier to use, more efficient, easier to integrate and easier to extend. EUROPA 2's main contributors were Andrew Bachmann, Tania Bedrax-Weiss, Matthew Boyce, Patrick Daley, Will Edgington, Jeremy Frank, Michael Iatauro, Peter Jarvis, Ari Jonsson, Paul Morris, Sailesh Ramakrishnan and Will Taylor.
+- [Javier Barreiro](http://ti.arc.nasa.gov/profile/javier/) took over as the EUROPA team lead in the Fall of 2006 and has been working on it since then, improving EUROPA's technology and packaging. Javier's main in collaborators at NASA Ames are Michael Iatauro, Matthew Boyce, [Tristan Smith](http://ti.arc.nasa.gov/profile/tsmith/) and [David Smith](http://ti.arc.nasa.gov/profile/de2smith/).
 - EUROPA was approved to be released under a NASA open source license in October of 2007.
 
 Funding for this work has been provided by the NASA Intelligent Systems and Collaborative Decision Systems Programs.  Much of this wiki documentation is derived from ''How to Solve It: Problem Solving in EUROPA 2.0'' by Conor !McGann, which in turn borrowed heavily from the EUROPA user guide written by Ari Jonsson an Jeremy Frank.
