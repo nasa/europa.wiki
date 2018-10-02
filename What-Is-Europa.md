@@ -39,7 +39,7 @@ EUROPA has been used for a variety of missions, mission-oriented research, and d
 - [T-REX](http://code.google.com/p/trex-autonomy) A model based executive that integrates planning and execution for autonomous mobile robots and things that seem just like them. TREX has been deployed at sea on AUVs and on land for mobile manipulation.
 - MER Tactical Activity Planning. EUROPA is the core planning technology behind MAPGEN, a decision support tool for generating detailed activity plans on a daily basis for the MER robotic mission to Mars.
 - Mars ‘03: MER -Mars Exploration Rover Science Operations
-- On-board Planning and Plan Execution. EUROPA was the core planning technolgoy for deliberative and reactive planning on-board a variety of mobile robots. It has been fielded in the Atacama Desert and was the cornerstone of a 2005 milestone of human-robotic collaboration for the Collaborative Decision Systems program.
+- On-board Planning and Plan Execution. EUROPA was the core planning technolgy for deliberative and reactive planning on-board a variety of mobile robots. It has been fielded in the Atacama Desert and was the cornerstone of a 2005 milestone of human-robotic collaboration for the Collaborative Decision Systems program.
 - Mission Simulation. EUROPA was used to simulate a prospective robotic mission (LORAX) to the Antarctic for the purposes of system design evaluation.
 - Intelligent Distributed Execution Architecture (IDEA-EUROPA, EUROPA 2)
 - Earth-observing satellite scheduling project (EOS-EUROPA, EUROPA 2)
